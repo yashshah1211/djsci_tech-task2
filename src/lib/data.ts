@@ -1,0 +1,350 @@
+import { Track, Judge, Sponsor, ScheduleItem, FAQItem } from './types';
+
+export const EVENT_DATA = {
+  name: 'CYBER_RUNNER 2026',
+  tagline: '24 Hours to Code the Future of the Cyber Matrix',
+  subtitle: 'The premier national college hackathon hosted by DJCSI. Build groundbreaking software, conquer real-world challenges, and compete for $10,000+ in rewards.',
+  date: 'October 24 - 25, 2026',
+  targetDate: '2026-10-24T09:00:00Z',
+  location: 'DJ Sanghvi Campus Auditorium, Mumbai & Virtual (Hybrid)',
+  teamSize: '2 - 4 Members',
+  prizePool: '$10,000+',
+  totalHackers: '500+ Hackers',
+  collegesCount: '120+ Colleges',
+  hours: '24 Hours',
+};
+
+export const TRACKS: Track[] = [
+  {
+    id: 'ai-agents',
+    title: 'AI & Autonomous Agents',
+    tagline: 'Empower intelligent synthetic intelligences',
+    description: 'Construct autonomous AI agents, LLM orchestrations, multi-modal vision pipelines, or intelligent agent swarms that solve complex workflows.',
+    icon: 'Cpu',
+    color: '#00f0ff', // Cyber Cyan
+    bgGlow: 'rgba(0, 240, 255, 0.15)',
+    prizes: '$3,000 + OpenAI API Credits',
+    topics: ['AI Multi-Agents', 'RAG Architectures', 'Computer Vision', 'Generative Media', 'Autonomous Workflows'],
+  },
+  {
+    id: 'web3-matrix',
+    title: 'Web3 & Cyber Matrix',
+    tagline: 'Decentralize the future network',
+    description: 'Build decentralized applications, zero-knowledge privacy protocols, smart contracts, tokenomics, or cross-chain bridge infrastructures.',
+    icon: 'ShieldZap',
+    color: '#ff0055', // Cyber Magenta
+    bgGlow: 'rgba(255, 0, 85, 0.15)',
+    prizes: '$2,500 + Solana/Ethereum Bounties',
+    topics: ['Zero-Knowledge Proofs', 'DeFi Protocols', 'Smart Contracts', 'Decentralized Identity', 'On-Chain Gaming'],
+  },
+  {
+    id: 'smart-campus',
+    title: 'Smart Campus & IoT',
+    tagline: 'Hardware meets connected real-time software',
+    description: 'Design next-gen campus utility platforms, IoT sensor networks, sustainability trackers, student safety tech, or intelligent resource management.',
+    icon: 'Zap',
+    color: '#ffe600', // Cyber Yellow
+    bgGlow: 'rgba(255, 230, 0, 0.15)',
+    prizes: '$2,500 + Hardware Kits',
+    topics: ['Smart Energy Grids', 'Campus Logistics', 'Student Safety', 'Embedded Systems', 'Real-time Telemetry'],
+  },
+  {
+    id: 'gamedev-xr',
+    title: 'GameDev & Cyber XR',
+    tagline: 'Immersive retro-futuristic virtual experiences',
+    description: 'Create interactive 3D WebGL experiences, retro pixel arcade games, spatial VR/AR simulations, or real-time multiplayer browser engines.',
+    icon: 'Gamepad2',
+    color: '#00ff66', // Matrix Green
+    bgGlow: 'rgba(0, 255, 102, 0.15)',
+    prizes: '$2,000 + Unity Pro Licenses',
+    topics: ['Three.js/WebGL', 'Retro Pixel Arcade', 'AR/VR Spatial', 'Shader FX', 'Multiplayer Netcode'],
+  },
+];
+
+export const PRIZES = [
+  {
+    rank: '1st Place Grand Winner',
+    amount: '$4,000',
+    title: 'CYBER KING / QUEEN',
+    perks: ['Glass Trophy & Medal', 'Vercel Enterprise Credits', 'Direct Interview Entry at Sponsor Companies', 'Special Swag Box'],
+    color: 'from-amber-400 via-yellow-300 to-amber-500',
+    border: 'border-yellow-400/50',
+    badge: '🏆 CHAMPION',
+  },
+  {
+    rank: '2nd Place Runner Up',
+    amount: '$2,500',
+    title: 'CYBER RUNNER SUPREME',
+    perks: ['Silver Cyber Shield', 'Cloud Infrastructure Credits', 'Tech Mentorship Voucher', 'Premium Swag Pack'],
+    color: 'from-slate-300 via-cyan-200 to-slate-400',
+    border: 'border-cyan-400/50',
+    badge: '🥈 RUNNER UP',
+  },
+  {
+    rank: '3rd Place Bronze',
+    amount: '$1,500',
+    title: 'MATRIX ARCHITECT',
+    perks: ['Bronze Cyber Badge', 'Developer Tooling Subscriptions', 'Swag Kit', 'Certificate of Distinction'],
+    color: 'from-amber-700 via-orange-500 to-amber-800',
+    border: 'border-orange-500/50',
+    badge: '🥉 3RD PLACE',
+  },
+  {
+    rank: 'Best All-Girls Team',
+    amount: '$1,000',
+    title: 'CYBER FEMME POWER',
+    perks: ['Special Category Trophy', 'Exclusive Women in Tech Subscriptions', 'Mentorship & Fast-track Internships'],
+    color: 'from-fuchsia-400 via-pink-400 to-purple-500',
+    border: 'border-pink-500/50',
+    badge: '⚡ SPECIAL AWARD',
+  },
+  {
+    rank: 'Best Beginner / Freshman',
+    amount: '$500',
+    title: 'NEO ROOKIE OF THE YEAR',
+    perks: ['Rookie Trophy', 'Skill Certification Pass', 'Starter Dev Kits'],
+    color: 'from-emerald-400 to-teal-500',
+    border: 'border-emerald-400/50',
+    badge: '🌱 ROOKIE AWARD',
+  },
+];
+
+export const SCHEDULE: ScheduleItem[] = [
+  // Day 1
+  {
+    time: '08:30 AM - Oct 24',
+    title: 'Check-In & Registration',
+    description: 'Welcome breakfast, badge collection, team registration confirmation, and goodie bag distribution.',
+    category: 'Food',
+    stage: 'Main Hall Auditorium',
+  },
+  {
+    time: '10:00 AM - Oct 24',
+    title: 'Opening Ceremony & Keynote',
+    description: 'Kickoff speeches by chief guests, track reveal, problem statement drops, and rules briefing.',
+    category: 'Keynote',
+    speaker: 'Alex Mercer (Head of Engineering @ Vercel)',
+    stage: 'Main Stage',
+  },
+  {
+    time: '11:00 AM - Oct 24',
+    title: 'HACKING BEGINS ⚡',
+    description: 'The 24-hour clock starts ticking! Connect to high-speed campus Wi-Fi and push your first git commit.',
+    category: 'Hack',
+    stage: 'Hacker Arenas A, B & C',
+  },
+  {
+    time: '02:00 PM - Oct 24',
+    title: 'Lunch & Tech Talk: AI Agent Architecture',
+    description: 'Delicious hot lunch served along with an optional 20-min micro-workshop on scaling LLM agent pipelines.',
+    category: 'Workshop',
+    speaker: 'Dr. Sarah Chen (AI Researcher)',
+    stage: 'Dining Deck & Stage B',
+  },
+  {
+    time: '06:00 PM - Oct 24',
+    title: 'Mentorship Review Round 1',
+    description: 'Industry mentors visit each table for project pitch validation, architecture feedback, and blocker resolution.',
+    category: 'Workshop',
+    stage: 'All Arenas',
+  },
+  {
+    time: '09:00 PM - Oct 24',
+    title: 'Cyber Dinner & Retro Arcade Night',
+    description: 'Dinner, energy drinks, and live retro arcade leaderboard competition in the lounge.',
+    category: 'Food',
+    stage: 'Gaming Zone',
+  },
+  {
+    time: '12:00 AM - Oct 25',
+    title: 'MIDNIGHT CODE RUSH & SNACKS 🍕',
+    description: 'Midnight pizza, Red Bull power boost, live DJ music set, and instant lightning giveaways!',
+    category: 'Food',
+    stage: 'Central Courtyard',
+  },
+  {
+    time: '04:00 AM - Oct 25',
+    title: 'Late Night Debugging Clinic',
+    description: 'Specialist mentors available 24/7 in Discord & offline helpdesks for emergency bug fixing.',
+    category: 'Hack',
+    stage: 'Online / Help Desk',
+  },
+  {
+    time: '08:00 AM - Oct 25',
+    title: 'Power Breakfast & Final Sprint',
+    description: 'Fresh coffee, breakfast burritos, and final 3 hours to wrap up UI/UX, videos, and repo READMEs.',
+    category: 'Food',
+    stage: 'Dining Deck',
+  },
+  {
+    time: '11:00 AM - Oct 25',
+    title: 'CODE FREEZE 🛑',
+    description: 'All repositories locked! Submissions submitted on Devpost / GitHub portal.',
+    category: 'Deadline',
+    stage: 'Global Submission Portal',
+  },
+  {
+    time: '11:30 AM - Oct 25',
+    title: 'Exhibition & Judging Expo',
+    description: 'Teams showcase live demos to judges and audience across track booths.',
+    category: 'Keynote',
+    stage: 'Expo Arena',
+  },
+  {
+    time: '02:30 PM - Oct 25',
+    title: 'Grand Closing & Prize Ceremony 🏆',
+    description: 'Winner announcements, trophy awards, closing remarks, and celebration photo sessions.',
+    category: 'Keynote',
+    stage: 'Main Auditorium',
+  },
+];
+
+export const JUDGES: Judge[] = [
+  {
+    id: 'j1',
+    name: 'Dr. Sarah Chen',
+    role: 'Principal AI Scientist',
+    company: 'OpenAI Research',
+    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400',
+    bio: 'Pioneer in agentic workflows and multi-modal neural networks. Former Stanford CS Professor.',
+    category: 'AI',
+    linkedin: 'https://linkedin.com',
+    github: 'https://github.com',
+  },
+  {
+    id: 'j2',
+    name: 'Vikramaditya Shah',
+    role: 'VP of Engineering',
+    company: 'Supabase',
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400',
+    bio: 'Distributed systems architect. Speakeasy speaker on PostgreSQL realtime scaling & high availability.',
+    category: 'Cloud',
+    linkedin: 'https://linkedin.com',
+    twitter: 'https://twitter.com',
+  },
+  {
+    id: 'j3',
+    name: 'Elena Rostova',
+    role: 'Lead Graphics & WebGL Architect',
+    company: 'Three.js Core Contributor',
+    avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=400',
+    bio: 'Creator of high-performance WebGL & GPU shaders for next-gen interactive web applications.',
+    category: 'Design',
+    github: 'https://github.com',
+    twitter: 'https://twitter.com',
+  },
+  {
+    id: 'j4',
+    name: 'Rohan Deshmukh',
+    role: 'Senior Core Developer',
+    company: 'Solana Foundation',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400',
+    bio: 'Rust & Smart contract security researcher. Speaker at Breakpoint and ETHGlobal.',
+    category: 'Web3',
+    linkedin: 'https://linkedin.com',
+    github: 'https://github.com',
+  },
+  {
+    id: 'j5',
+    name: 'Aanya Mehta',
+    role: 'Head of Product Design',
+    company: 'Vercel',
+    avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=400',
+    bio: 'Passionate about micro-animations, accessible design systems, and developer experience UI.',
+    category: 'Design',
+    linkedin: 'https://linkedin.com',
+    twitter: 'https://twitter.com',
+  },
+  {
+    id: 'j6',
+    name: 'Karan Patel',
+    role: 'Director of Cloud Systems',
+    company: 'Google Cloud Platform',
+    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=400',
+    bio: 'Specializing in Kubernetes, Serverless scaling, and cloud-native backend infrastructures.',
+    category: 'FullStack',
+    github: 'https://github.com',
+    linkedin: 'https://linkedin.com',
+  },
+];
+
+export const SPONSORS: Sponsor[] = [
+  { id: 's1', name: 'Vercel', logo: '⚡ Vercel', tier: 'Titanium', website: 'https://vercel.com' },
+  { id: 's2', name: 'Supabase', logo: '⚡ Supabase', tier: 'Titanium', website: 'https://supabase.com' },
+  { id: 's3', name: 'GitHub', logo: '🐙 GitHub', tier: 'Titanium', website: 'https://github.com' },
+  { id: 's4', name: 'OpenAI', logo: '🧠 OpenAI', tier: 'Gold', website: 'https://openai.com' },
+  { id: 's5', name: 'Cloudflare', logo: '☁️ Cloudflare', tier: 'Gold', website: 'https://cloudflare.com' },
+  { id: 's6', name: 'Solana', logo: '◎ Solana', tier: 'Gold', website: 'https://solana.com' },
+  { id: 's7', name: 'Red Bull', logo: '🐂 Red Bull', tier: 'Silver', website: 'https://redbull.com' },
+  { id: 's8', name: 'Postman', logo: '🚀 Postman', tier: 'Silver', website: 'https://postman.com' },
+  { id: 's9', name: 'Resend', logo: '✉️ Resend', tier: 'Silver', website: 'https://resend.com' },
+  { id: 's10', name: 'DJCSI Tech', logo: '💻 DJCSI', tier: 'Community', website: 'https://djcsi.co.in' },
+];
+
+export const FAQS: FAQItem[] = [
+  {
+    id: 'f1',
+    question: 'Who can participate in CYBER_RUNNER 2026?',
+    answer: 'Any currently enrolled undergraduate or postgraduate college student from any stream (Engineering, B.Sc, BCA, Arts, Business) can participate! All skill levels are welcome.',
+    category: 'General',
+  },
+  {
+    id: 'f2',
+    question: 'Is there any registration fee?',
+    answer: 'No! CYBER_RUNNER 2026 is 100% FREE for all accepted participants. Food, snacks, swag kits, Wi-Fi, and sleeping zones are fully provided by DJCSI and our sponsors.',
+    category: 'General',
+  },
+  {
+    id: 'f3',
+    question: 'What is the allowed team size?',
+    answer: 'Teams must consist of 2 to 4 members. You can register together or find teammates in our official Discord server before hacking begins.',
+    category: 'Team',
+  },
+  {
+    id: 'f4',
+    question: 'Can I start working on my project before the hackathon?',
+    answer: 'No. All code, design assets, and prototypes MUST be created during the 24-hour hackathon window. You may use open-source libraries, APIs, and frameworks.',
+    category: 'Hacks',
+  },
+  {
+    id: 'f5',
+    question: 'What should I bring to the venue?',
+    answer: 'Bring your laptop, charger, student ID card, extension cord, toiletries, and enthusiasm! We provide high-speed Wi-Fi, power outlets, meals, and resting areas.',
+    category: 'Logistics',
+  },
+  {
+    id: 'f6',
+    question: 'Can participants hack remotely / virtually?',
+    answer: 'Yes! CYBER_RUNNER 2026 offers a hybrid mode. Remote teams get live streams, virtual mentor channels on Discord, and online demo judging.',
+    category: 'Logistics',
+  },
+  {
+    id: 'f7',
+    question: 'Who retains the Intellectual Property (IP) of the project?',
+    answer: 'You and your team retain 100% ownership of your code, IP, and project created during the hackathon.',
+    category: 'Hacks',
+  },
+];
+
+export const RULES = [
+  {
+    title: 'Original Work Only',
+    detail: 'All code, design, and implementation must be authored during the 24-hour event duration. Using existing pre-built complete applications is strictly prohibited.',
+  },
+  {
+    title: 'Team Composition & Size',
+    detail: 'Teams must have between 2 and 4 registered members. Cross-college and cross-disciplinary teams are fully permitted.',
+  },
+  {
+    title: 'Open Source & Third-Party APIs',
+    detail: 'You are encouraged to leverage public APIs, open-source libraries, SDKs, AI models, and UI component frameworks. All dependencies must be disclosed in your repo README.',
+  },
+  {
+    title: 'Submission Protocol',
+    detail: 'Teams must submit a working GitHub Repository link, a 2-minute video demo link, and a descriptive README before the 11:00 AM code freeze deadline.',
+  },
+  {
+    title: 'Code of Conduct & Anti-Harassment',
+    detail: 'Respect fellow hackers, mentors, and organizers. Unprofessional behavior, plagiarism, or harassment will result in immediate disqualification.',
+  },
+];
