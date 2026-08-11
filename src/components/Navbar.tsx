@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Volume2, VolumeX, Tv, MousePointer, Menu, X, Terminal, Sparkles } from 'lucide-react';
+import { Volume2, VolumeX, Tv, MousePointer, Menu, X, Terminal, ArrowRight } from 'lucide-react';
 import { soundFx } from '@/lib/audio';
 
 interface NavbarProps {
@@ -47,10 +47,8 @@ export default function Navbar({
           onClick={() => soundFx.playClick()}
           className="flex items-center gap-3 group"
         >
-          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#00f0ff] to-[#ff0055] p-0.5 flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.4)] group-hover:scale-105 transition-transform">
-            <div className="w-full h-full bg-[#07090e] rounded-[7px] flex items-center justify-center">
-              <Terminal className="w-5 h-5 text-[#00f0ff] group-hover:text-[#ff0055] transition-colors" />
-            </div>
+          <div className="w-10 h-10 rounded-lg bg-[#00f0ff]/10 border border-[#00f0ff]/40 flex items-center justify-center group-hover:border-[#00f0ff] transition-all shadow-[0_0_10px_rgba(0,240,255,0.2)]">
+            <Terminal className="w-5 h-5 text-[#00f0ff] group-hover:scale-110 transition-transform" />
           </div>
           <div className="flex flex-col">
             <span className="font-extrabold text-xl tracking-wider text-white flex items-center gap-1 font-mono">
@@ -138,10 +136,10 @@ export default function Navbar({
               onOpenRegister();
             }}
             onMouseEnter={() => soundFx.playHover()}
-            className="btn-cyber-primary px-5 py-2.5 rounded-lg cyber-corner flex items-center gap-2 text-sm uppercase tracking-wider font-bold"
+            className="btn-cyber-primary px-5 py-2.5 rounded-lg flex items-center gap-2 text-xs uppercase tracking-wider font-extrabold group"
           >
-            <Sparkles className="w-4 h-4 text-black animate-pulse" />
-            Register Team
+            REGISTER TEAM
+            <ArrowRight className="w-3.5 h-3.5 text-black group-hover:translate-x-0.5 transition-transform" />
           </button>
         </div>
 
@@ -194,10 +192,9 @@ export default function Navbar({
                 soundFx.playModalOpen();
                 onOpenRegister();
               }}
-              className="w-full btn-cyber-primary py-3 rounded-lg flex items-center justify-center gap-2 font-bold uppercase tracking-wider"
+              className="w-full btn-cyber-primary py-3 rounded-lg flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider"
             >
-              <Sparkles className="w-4 h-4 text-black" />
-              Register Team Now
+              REGISTER TEAM NOW
             </button>
           </div>
         </div>

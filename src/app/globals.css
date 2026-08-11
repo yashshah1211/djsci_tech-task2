@@ -46,15 +46,9 @@
     linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
 }
 
-/* Dots Grid */
-.dots-grid {
-  background-image: radial-gradient(rgba(0, 240, 255, 0.15) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
 /* Glassmorphism Panel */
 .cyber-glass {
-  background: rgba(10, 14, 23, 0.75);
+  background: rgba(10, 14, 23, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(0, 240, 255, 0.2);
@@ -62,17 +56,10 @@
 }
 
 .cyber-glass-pink {
-  background: rgba(20, 10, 23, 0.75);
+  background: rgba(20, 10, 23, 0.85);
   backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 0, 85, 0.25);
   box-shadow: 0 8px 32px 0 rgba(255, 0, 85, 0.15);
-}
-
-.cyber-glass-yellow {
-  background: rgba(23, 20, 10, 0.75);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 230, 0, 0.25);
-  box-shadow: 0 8px 32px 0 rgba(255, 230, 0, 0.15);
 }
 
 /* Neon Text Glow */
@@ -101,53 +88,50 @@
   pointer-events: none;
 }
 
-/* Cyber Button Glow Effects */
+/* Sleek Cyber Buttons */
 .btn-cyber-primary {
-  position: relative;
-  background: linear-gradient(90deg, #00f0ff 0%, #00a2ff 100%);
-  color: #000;
-  font-weight: 700;
-  transition: all 0.25s ease;
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+  background-color: #00f0ff;
+  color: #05070a;
+  font-family: var(--font-geist-mono), monospace;
+  font-weight: 800;
+  border: 1px solid #00f0ff;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
 }
 
 .btn-cyber-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 25px rgba(0, 240, 255, 0.8), 0 0 40px rgba(0, 240, 255, 0.4);
+  background-color: #33f3ff;
+  transform: translateY(-1px);
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
 }
 
 .btn-cyber-pink {
-  position: relative;
-  background: linear-gradient(90deg, #ff0055 0%, #ff5500 100%);
-  color: #fff;
-  font-weight: 700;
-  transition: all 0.25s ease;
-  box-shadow: 0 0 15px rgba(255, 0, 85, 0.4);
+  background-color: #ff0055;
+  color: #ffffff;
+  font-family: var(--font-geist-mono), monospace;
+  font-weight: 800;
+  border: 1px solid #ff0055;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 15px rgba(255, 0, 85, 0.3);
 }
 
 .btn-cyber-pink:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 25px rgba(255, 0, 85, 0.8), 0 0 40px rgba(255, 0, 85, 0.4);
+  background-color: #ff2a70;
+  transform: translateY(-1px);
+  box-shadow: 0 0 25px rgba(255, 0, 85, 0.6);
 }
 
-/* Cyber Clip Path Corners */
-.cyber-corner {
-  clip-path: polygon(
-    0 0,
-    calc(100% - 12px) 0,
-    100% 12px,
-    100% 100%,
-    12px 100%,
-    0 calc(100% - 12px)
-  );
+.btn-cyber-outline {
+  background: rgba(0, 240, 255, 0.05);
+  color: #00f0ff;
+  font-family: var(--font-geist-mono), monospace;
+  font-weight: 700;
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Animated Neon Border */
-@keyframes neonPulse {
-  0%, 100% { border-color: rgba(0, 240, 255, 0.4); box-shadow: 0 0 15px rgba(0, 240, 255, 0.2); }
-  50% { border-color: rgba(255, 0, 85, 0.6); box-shadow: 0 0 25px rgba(255, 0, 85, 0.4); }
-}
-
-.neon-border-pulse {
-  animation: neonPulse 4s infinite ease-in-out;
+.btn-cyber-outline:hover {
+  background: rgba(0, 240, 255, 0.15);
+  border-color: #00f0ff;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
 }

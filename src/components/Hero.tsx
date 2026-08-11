@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, Terminal, ArrowRight, ShieldCheck, Trophy, Users, Clock, Flame } from 'lucide-react';
+import { Terminal, ArrowRight, Trophy, Users, Clock, Flame } from 'lucide-react';
 import { EVENT_DATA } from '@/lib/data';
 import CountdownTimer from './CountdownTimer';
 import { soundFx } from '@/lib/audio';
@@ -85,20 +85,19 @@ export default function Hero({ onOpenRegister }: HeroProps) {
               onOpenRegister();
             }}
             onMouseEnter={() => soundFx.playHover()}
-            className="w-full sm:w-auto btn-cyber-primary px-8 py-4 rounded-xl cyber-corner text-base uppercase tracking-widest font-extrabold flex items-center justify-center gap-3 group"
+            className="w-full sm:w-auto btn-cyber-primary px-8 py-4 rounded-xl text-sm uppercase tracking-widest font-mono font-extrabold flex items-center justify-center gap-3 group border border-[#00f0ff]"
           >
-            <Sparkles className="w-5 h-5 text-black group-hover:rotate-12 transition-transform" />
-            REGISTER YOUR TEAM
-            <ArrowRight className="w-5 h-5 text-black group-hover:translate-x-1 transition-transform" />
+            <span>REGISTER YOUR TEAM</span>
+            <ArrowRight className="w-4 h-4 text-black group-hover:translate-x-1 transition-transform" />
           </button>
 
           <a
             href="#tracks"
             onClick={() => soundFx.playClick()}
             onMouseEnter={() => soundFx.playHover()}
-            className="w-full sm:w-auto px-8 py-4 rounded-xl cyber-glass border border-[#00f0ff]/30 text-white hover:text-[#00f0ff] hover:border-[#00f0ff] font-mono text-base font-bold flex items-center justify-center gap-2 transition-all shadow-[0_0_15px_rgba(0,240,255,0.1)]"
+            className="w-full sm:w-auto btn-cyber-outline px-8 py-4 rounded-xl text-sm uppercase tracking-widest flex items-center justify-center gap-2 transition-all"
           >
-            <Terminal className="w-5 h-5 text-[#00f0ff]" />
+            <Terminal className="w-4 h-4 text-[#00f0ff]" />
             EXPLORE TRACKS
           </a>
         </motion.div>
