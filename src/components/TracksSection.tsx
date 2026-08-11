@@ -6,6 +6,7 @@ import { Cpu, ShieldAlert, Zap, Gamepad2, ArrowUpRight, Check, Trophy } from 'lu
 import { TRACKS } from '@/lib/data';
 import { Track } from '@/lib/types';
 import { soundFx } from '@/lib/audio';
+import Interactive3DTilt from './Interactive3DTilt';
 
 const iconMap: Record<string, React.ElementType> = {
   Cpu: Cpu,
@@ -33,7 +34,7 @@ export default function TracksSection({ onSelectTrack }: { onSelectTrack: (track
         </p>
       </div>
 
-      {/* Track Cards Grid */}
+      {/* Track Cards Grid with 3D Holographic Tilt */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {TRACKS.map((track, idx) => {
           const Icon = iconMap[track.icon] || Cpu;
@@ -44,68 +45,73 @@ export default function TracksSection({ onSelectTrack }: { onSelectTrack: (track
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              onMouseEnter={() => soundFx.playHover()}
-              className="cyber-glass p-8 rounded-2xl border border-slate-800 hover:border-[#00f0ff]/50 transition-all duration-300 relative group flex flex-col justify-between"
             >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center">
-                    <Icon className="w-6 h-6 text-[#00f0ff]" />
+              <Interactive3DTilt className="h-full">
+                <div
+                  onMouseEnter={() => soundFx.playHover()}
+                  className="cyber-glass p-8 rounded-2xl border border-slate-800 hover:border-[#00f0ff]/50 transition-all duration-300 relative group flex flex-col justify-between h-full"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div className="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center">
+                        <Icon className="w-6 h-6 text-[#00f0ff]" />
+                      </div>
+
+                      <span className="text-xs font-mono px-3 py-1 rounded-full font-bold border border-slate-700 bg-slate-900 text-white">
+                        {track.prizes}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h3 className="text-2xl font-black text-white font-mono group-hover:text-[#00f0ff] transition-colors">
+                        {track.title}
+                      </h3>
+                      <p className="text-xs font-mono text-slate-400 mt-1 uppercase tracking-wider">
+                        {track.tagline}
+                      </p>
+                    </div>
+
+                    <p className="text-slate-300 text-sm leading-relaxed">
+                      {track.description}
+                    </p>
+
+                    {/* Topics Tag Cloud */}
+                    <div className="flex flex-wrap gap-2 pt-2">
+                      {track.topics.map((topic) => (
+                        <span
+                          key={topic}
+                          className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800"
+                        >
+                          #{topic}
+                        </span>
+                      ))}
+                    </div>
                   </div>
 
-                  <span className="text-xs font-mono px-3 py-1 rounded-full font-bold border border-slate-700 bg-slate-900 text-white">
-                    {track.prizes}
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="text-2xl font-black text-white font-mono group-hover:text-[#00f0ff] transition-colors">
-                    {track.title}
-                  </h3>
-                  <p className="text-xs font-mono text-slate-400 mt-1 uppercase tracking-wider">
-                    {track.tagline}
-                  </p>
-                </div>
-
-                <p className="text-slate-300 text-sm leading-relaxed">
-                  {track.description}
-                </p>
-
-                {/* Topics Tag Cloud */}
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {track.topics.map((topic) => (
-                    <span
-                      key={topic}
-                      className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800"
+                  {/* Action Buttons */}
+                  <div className="pt-6 mt-6 border-t border-slate-800 flex items-center justify-between z-30">
+                    <button
+                      onClick={() => {
+                        setSelectedTrack(track);
+                        soundFx.playClick();
+                      }}
+                      className="text-xs font-mono text-slate-400 hover:text-white flex items-center gap-1 transition-colors"
                     >
-                      #{topic}
-                    </span>
-                  ))}
+                      View Track Brief <ArrowUpRight className="w-3.5 h-3.5" />
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        onSelectTrack(track.id);
+                        soundFx.playModalOpen();
+                      }}
+                      className="btn-cyber-primary px-4 py-2 rounded-lg text-xs uppercase tracking-wider font-bold"
+                    >
+                      Register For Track
+                    </button>
+                  </div>
                 </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="pt-6 mt-6 border-t border-slate-800 flex items-center justify-between">
-                <button
-                  onClick={() => {
-                    setSelectedTrack(track);
-                    soundFx.playClick();
-                  }}
-                  className="text-xs font-mono text-slate-400 hover:text-white flex items-center gap-1 transition-colors"
-                >
-                  View Track Brief <ArrowUpRight className="w-3.5 h-3.5" />
-                </button>
-
-                <button
-                  onClick={() => {
-                    onSelectTrack(track.id);
-                    soundFx.playModalOpen();
-                  }}
-                  className="btn-cyber-primary px-4 py-2 rounded-lg text-xs uppercase tracking-wider font-bold"
-                >
-                  Register For Track
-                </button>
-              </div>
+              </Interactive3DTilt>
             </motion.div>
           );
         })}

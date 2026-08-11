@@ -4,6 +4,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Zap, Cpu, Award, Network, Code2, CheckCircle2 } from 'lucide-react';
 import { soundFx } from '@/lib/audio';
+import Interactive3DTilt from './Interactive3DTilt';
+import CyberMatrix3D from './CyberMatrix3D';
 
 export default function AboutSection() {
   const highlights = [
@@ -53,7 +55,7 @@ export default function AboutSection() {
         </p>
       </div>
 
-      {/* Feature Cards Grid */}
+      {/* Feature Cards Grid with Interactive 3D Tilt */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {highlights.map((item, idx) => {
           const Icon = item.icon;
@@ -64,67 +66,87 @@ export default function AboutSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              onMouseEnter={() => soundFx.playHover()}
-              className={`cyber-glass p-6 rounded-2xl border border-slate-800 ${item.border} transition-all duration-300 hover:-translate-y-1 group shadow-lg relative overflow-hidden`}
             >
-              <div className="w-12 h-12 rounded-xl bg-slate-900/90 border border-slate-700 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-                <Icon className={`w-6 h-6 ${item.color}`} />
-              </div>
-              <h3 className="text-xl font-bold text-white font-mono mb-2 group-hover:text-[#00f0ff] transition-colors">
-                {item.title}
-              </h3>
-              <p className="text-slate-400 text-sm leading-relaxed">
-                {item.desc}
-              </p>
+              <Interactive3DTilt className="h-full">
+                <div
+                  onMouseEnter={() => soundFx.playHover()}
+                  className={`cyber-glass p-6 rounded-2xl border border-slate-800 ${item.border} transition-all duration-300 group shadow-lg h-full flex flex-col justify-between`}
+                >
+                  <div>
+                    <div className="w-12 h-12 rounded-xl bg-slate-900/90 border border-slate-700 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                      <Icon className={`w-6 h-6 ${item.color}`} />
+                    </div>
+                    <h3 className="text-xl font-bold text-white font-mono mb-2 group-hover:text-[#00f0ff] transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-slate-400 text-sm leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              </Interactive3DTilt>
             </motion.div>
           );
         })}
       </div>
 
-      {/* Story Banner */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        className="mt-16 cyber-glass p-8 sm:p-10 rounded-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8 border border-slate-800"
-      >
-        <div className="space-y-4 max-w-2xl">
-          <div className="flex items-center gap-2 text-[#00f0ff] font-mono text-xs font-bold uppercase tracking-wider">
-            <Code2 className="w-4 h-4" />
-            <span>BUILD • INNOVATE • DISRUPT</span>
-          </div>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-white font-mono">
-            Why Attend CYBER_RUNNER '26?
-          </h3>
-          <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Whether you are a seasoned full-stack engineer or building your first web application, CYBER_RUNNER provides the ideal ecosystem: free meals, infinite caffeine, top industry mentors, and hands-on workshops.
-          </p>
+      {/* Interactive 3D Matrix & Story Banner */}
+      <div className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+        {/* Story Banner */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="lg:col-span-2 cyber-glass p-8 sm:p-10 rounded-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8 border border-slate-800"
+        >
+          <div className="space-y-4 max-w-2xl">
+            <div className="flex items-center gap-2 text-[#00f0ff] font-mono text-xs font-bold uppercase tracking-wider">
+              <Code2 className="w-4 h-4" />
+              <span>BUILD • INNOVATE • DISRUPT</span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-white font-mono">
+              Why Attend CYBER_RUNNER '26?
+            </h3>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Whether you are a seasoned full-stack engineer or building your first web application, CYBER_RUNNER provides the ideal ecosystem: free meals, infinite caffeine, top industry mentors, and hands-on workshops.
+            </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 font-mono text-xs text-slate-300">
-            {['100% Free Registration', 'Free Meals & Drinks', '24/7 Mentor Support', 'Exclusive Swag Kits'].map((feat) => (
-              <div key={feat} className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#00ff66]" />
-                <span>{feat}</span>
-              </div>
-            ))}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 font-mono text-xs text-slate-300">
+              {['100% Free Registration', 'Free Meals & Drinks', '24/7 Mentor Support', 'Exclusive Swag Kits'].map((feat) => (
+                <div key={feat} className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#00ff66]" />
+                  <span>{feat}</span>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
 
-        <div className="cyber-glass p-6 rounded-xl border border-slate-800 text-center min-w-[240px] space-y-3">
-          <span className="text-xs font-mono text-slate-400 uppercase block">HOSTED BY</span>
-          <span className="text-2xl font-black text-white font-mono tracking-wider block">DJCSI TECH</span>
-          <span className="text-xs text-[#00f0ff] font-mono block">D.J. Sanghvi College of Engineering</span>
-          <a
-            href="https://djcsi.co.in"
-            target="_blank"
-            rel="noopener noreferrer"
-            onMouseEnter={() => soundFx.playHover()}
-            className="inline-block text-xs font-mono text-slate-300 hover:text-[#00f0ff] underline"
-          >
-            Visit djcsi.co.in ↗
-          </a>
-        </div>
-      </motion.div>
+          <div className="cyber-glass p-6 rounded-xl border border-slate-800 text-center min-w-[220px] space-y-3 shrink-0">
+            <span className="text-xs font-mono text-slate-400 uppercase block">HOSTED BY</span>
+            <span className="text-2xl font-black text-white font-mono tracking-wider block">DJCSI TECH</span>
+            <span className="text-xs text-[#00f0ff] font-mono block">D.J. Sanghvi College of Engineering</span>
+            <a
+              href="https://djcsi.co.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              onMouseEnter={() => soundFx.playHover()}
+              className="inline-block text-xs font-mono text-slate-300 hover:text-[#00f0ff] underline"
+            >
+              Visit djcsi.co.in ↗
+            </a>
+          </div>
+        </motion.div>
+
+        {/* 3D Interactive Cyber Matrix Sphere */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          className="lg:col-span-1 flex justify-center"
+        >
+          <CyberMatrix3D />
+        </motion.div>
+      </div>
 
     </section>
   );

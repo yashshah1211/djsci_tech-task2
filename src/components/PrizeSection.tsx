@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Trophy, Gift, CheckCircle } from 'lucide-react';
 import { PRIZES, EVENT_DATA } from '@/lib/data';
 import { soundFx } from '@/lib/audio';
+import Interactive3DTilt from './Interactive3DTilt';
 
 export default function PrizeSection({ onOpenRegister }: { onOpenRegister: () => void }) {
   return (
@@ -23,7 +24,7 @@ export default function PrizeSection({ onOpenRegister }: { onOpenRegister: () =>
         </p>
       </div>
 
-      {/* Main Top 3 Trophy Podium Cards */}
+      {/* Main Top 3 Trophy Podium Cards with 3D Spatial Tilt */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch mb-12">
         {PRIZES.slice(0, 3).map((prize, idx) => {
           const isFirst = idx === 0;
@@ -34,53 +35,58 @@ export default function PrizeSection({ onOpenRegister }: { onOpenRegister: () =>
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.15 }}
-              onMouseEnter={() => soundFx.playHover()}
-              className={`cyber-glass p-8 rounded-2xl border ${
-                isFirst ? 'border-[#00f0ff]/60 shadow-lg' : 'border-slate-800'
-              } transition-all duration-300 relative flex flex-col justify-between`}
             >
-              {/* Badge */}
-              <div className="flex justify-between items-center mb-6">
-                <span className="text-xs font-mono font-bold px-3 py-1 rounded-full text-slate-950 bg-[#00f0ff]">
-                  {prize.badge}
-                </span>
-                <Trophy className={`w-7 h-7 ${isFirst ? 'text-[#00f0ff]' : 'text-slate-400'}`} />
-              </div>
-
-              <div className="space-y-3">
-                <span className="text-xs font-mono text-slate-400 uppercase tracking-widest block">
-                  {prize.rank}
-                </span>
-                <div className="text-4xl sm:text-5xl font-black font-mono text-white">
-                  {prize.amount}
-                </div>
-                <h3 className="text-xl font-bold text-[#00f0ff] font-mono">
-                  {prize.title}
-                </h3>
-
-                <ul className="space-y-2 pt-4 border-t border-slate-800 text-sm font-sans text-slate-300">
-                  {prize.perks.map((perk) => (
-                    <li key={perk} className="flex items-start gap-2">
-                      <CheckCircle className="w-4 h-4 text-[#00ff66] shrink-0 mt-0.5" />
-                      <span>{perk}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="pt-6 mt-6">
-                <button
-                  onClick={() => {
-                    soundFx.playModalOpen();
-                    onOpenRegister();
-                  }}
-                  className={`w-full py-3 rounded-xl font-mono text-xs uppercase tracking-wider font-extrabold ${
-                    isFirst ? 'btn-cyber-primary' : 'btn-cyber-outline'
-                  }`}
+              <Interactive3DTilt className="h-full">
+                <div
+                  onMouseEnter={() => soundFx.playHover()}
+                  className={`cyber-glass p-8 rounded-2xl border ${
+                    isFirst ? 'border-[#00f0ff]/60 shadow-lg' : 'border-slate-800'
+                  } transition-all duration-300 relative flex flex-col justify-between h-full`}
                 >
-                  Claim Victory
-                </button>
-              </div>
+                  {/* Badge */}
+                  <div className="flex justify-between items-center mb-6">
+                    <span className="text-xs font-mono font-bold px-3 py-1 rounded-full text-slate-950 bg-[#00f0ff]">
+                      {prize.badge}
+                    </span>
+                    <Trophy className={`w-7 h-7 ${isFirst ? 'text-[#00f0ff]' : 'text-slate-400'}`} />
+                  </div>
+
+                  <div className="space-y-3">
+                    <span className="text-xs font-mono text-slate-400 uppercase tracking-widest block">
+                      {prize.rank}
+                    </span>
+                    <div className="text-4xl sm:text-5xl font-black font-mono text-white">
+                      {prize.amount}
+                    </div>
+                    <h3 className="text-xl font-bold text-[#00f0ff] font-mono">
+                      {prize.title}
+                    </h3>
+
+                    <ul className="space-y-2 pt-4 border-t border-slate-800 text-sm font-sans text-slate-300">
+                      {prize.perks.map((perk) => (
+                        <li key={perk} className="flex items-start gap-2">
+                          <CheckCircle className="w-4 h-4 text-[#00ff66] shrink-0 mt-0.5" />
+                          <span>{perk}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-6 mt-6 z-30">
+                    <button
+                      onClick={() => {
+                        soundFx.playModalOpen();
+                        onOpenRegister();
+                      }}
+                      className={`w-full py-3 rounded-xl font-mono text-xs uppercase tracking-wider font-extrabold ${
+                        isFirst ? 'btn-cyber-primary' : 'btn-cyber-outline'
+                      }`}
+                    >
+                      Claim Victory
+                    </button>
+                  </div>
+                </div>
+              </Interactive3DTilt>
             </motion.div>
           );
         })}
