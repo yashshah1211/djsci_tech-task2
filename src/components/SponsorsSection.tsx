@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, ShieldCheck } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { SPONSORS } from '@/lib/data';
 import { soundFx } from '@/lib/audio';
 
@@ -25,23 +25,25 @@ export default function SponsorsSection() {
         </p>
       </div>
 
-      {/* Tiered Sponsor Grids */}
-      <div className="space-y-12">
+      {/* Tiered Sponsor Centered Layout */}
+      <div className="space-y-12 max-w-5xl mx-auto">
         {tiers.map((tier) => {
           const tierSponsors = SPONSORS.filter((s) => s.tier === tier);
           if (tierSponsors.length === 0) return null;
 
           return (
-            <div key={tier} className="space-y-4 text-center">
-              <div className="flex items-center justify-center gap-2">
-                <div className="h-[1px] w-12 bg-slate-800" />
+            <div key={tier} className="space-y-6 text-center">
+              {/* Centered Tier Title Divider */}
+              <div className="flex items-center justify-center gap-4">
+                <div className="h-[1px] w-16 sm:w-24 bg-gradient-to-r from-transparent to-slate-700" />
                 <span className="text-xs font-mono font-bold tracking-widest uppercase text-slate-400">
                   {tier} SPONSORS
                 </span>
-                <div className="h-[1px] w-12 bg-slate-800" />
+                <div className="h-[1px] w-16 sm:w-24 bg-gradient-to-l from-transparent to-slate-700" />
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+              {/* Flex Centered Cards */}
+              <div className="flex flex-wrap justify-center items-center gap-4">
                 {tierSponsors.map((sponsor) => (
                   <motion.a
                     key={sponsor.id}
@@ -51,11 +53,11 @@ export default function SponsorsSection() {
                     whileHover={{ scale: 1.05 }}
                     onMouseEnter={() => soundFx.playHover()}
                     onClick={() => soundFx.playClick()}
-                    className="cyber-glass p-5 rounded-xl border border-slate-800 hover:border-[#00f0ff]/40 flex items-center justify-center text-center font-mono font-bold text-lg text-slate-200 hover:text-[#00f0ff] transition-all group shadow-md"
+                    className="cyber-glass px-6 py-5 rounded-xl border border-slate-800 hover:border-[#00f0ff]/50 flex items-center justify-center text-center font-mono font-bold text-lg text-slate-200 hover:text-[#00f0ff] transition-all group shadow-md min-w-[170px] sm:min-w-[200px]"
                   >
-                    <span className="group-hover:scale-110 transition-transform flex items-center gap-1">
+                    <span className="group-hover:scale-110 transition-transform flex items-center gap-1.5">
                       {sponsor.logo}
-                      <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity ml-1" />
+                      <ExternalLink className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#00f0ff]" />
                     </span>
                   </motion.a>
                 ))}
