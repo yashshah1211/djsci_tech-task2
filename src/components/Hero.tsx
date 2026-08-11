@@ -16,30 +16,30 @@ export default function Hero({ onOpenRegister }: HeroProps) {
     <section className="relative min-h-[90vh] flex flex-col justify-center items-center text-center px-4 sm:px-6 lg:px-8 pt-12 pb-16 overflow-hidden">
       
       {/* Radial Subtle Glow Backdrop */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#00f0ff]/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#00f0ff]/5 blur-[140px] pointer-events-none" />
 
       <div className="relative z-10 max-w-5xl mx-auto space-y-8">
         
-        {/* Status Pill */}
+        {/* HUD Telemetry Status Bar */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-3 px-4 py-2 rounded-full cyber-glass border border-[#00f0ff]/30 shadow-sm"
+          className="inline-flex items-center gap-3 px-4 py-1.5 hud-panel border border-[#00f0ff]/30 font-mono text-xs"
         >
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00ff66] opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#00ff66]" />
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full bg-[#00ff41] opacity-75" />
+            <span className="relative inline-flex h-2 w-2 bg-[#00ff41]" />
           </span>
-          <span className="text-xs sm:text-sm font-mono font-bold tracking-wider text-[#00f0ff] uppercase">
-            REGISTRATIONS LIVE • OCT 24-25, 2026
+          <span className="text-[#00f0ff] font-bold tracking-widest uppercase">
+            SYS.STATUS: ONLINE • OCT 24-25, 2026
           </span>
-          <span className="hidden sm:inline text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono border border-slate-700">
-            HYBRID
+          <span className="hidden sm:inline px-2 py-0.5 bg-slate-900 text-slate-400 border border-slate-800">
+            LOC: MUMBAI // HYBRID
           </span>
         </motion.div>
 
-        {/* Clean, Bold, High-Contrast Title */}
+        {/* Clean, Bold, Technical Cockpit Title */}
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -48,30 +48,32 @@ export default function Hero({ onOpenRegister }: HeroProps) {
         >
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white font-mono leading-none">
             CYBER<span className="text-[#00f0ff]">_RUNNER</span>
-            <span className="block text-3xl sm:text-5xl md:text-6xl mt-3 text-slate-100 font-sans font-extrabold tracking-normal">
+            <span className="block text-2xl sm:text-4xl md:text-5xl mt-3 text-slate-100 font-sans font-extrabold tracking-normal">
               24 HOURS TO CODE THE FUTURE
             </span>
           </h1>
 
-          <p className="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 font-sans font-normal leading-relaxed">
+          <p className="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 font-sans leading-relaxed">
             {EVENT_DATA.subtitle}
           </p>
         </motion.div>
 
-        {/* Live Countdown Ticker */}
+        {/* Live Countdown Ticker HUD Box */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.3 }}
           className="py-2"
         >
-          <p className="text-xs font-mono tracking-widest text-[#00f0ff] uppercase mb-2 font-semibold">
-            ⚡ HACKATHON LAUNCH COUNTDOWN
-          </p>
-          <CountdownTimer />
+          <div className="inline-block hud-panel p-4 border border-slate-800">
+            <p className="text-[11px] font-mono tracking-widest text-[#00f0ff] uppercase mb-2 font-bold">
+              // TELEMETRY COUNTDOWN TO LAUNCH
+            </p>
+            <CountdownTimer />
+          </div>
         </motion.div>
 
-        {/* Action CTAs */}
+        {/* Action Chamfered CTAs */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
@@ -84,9 +86,9 @@ export default function Hero({ onOpenRegister }: HeroProps) {
               onOpenRegister();
             }}
             onMouseEnter={() => soundFx.playHover()}
-            className="w-full sm:w-auto btn-cyber-primary px-8 py-3.5 rounded-xl text-xs uppercase tracking-widest font-mono font-extrabold flex items-center justify-center gap-3 group"
+            className="w-full sm:w-auto btn-cyber-primary px-8 py-3.5 text-xs uppercase tracking-widest font-mono font-extrabold flex items-center justify-center gap-3 group"
           >
-            <span>REGISTER YOUR TEAM</span>
+            <span>[ &gt; INIT_REGISTRATION ]</span>
             <ArrowRight className="w-4 h-4 text-slate-950 group-hover:translate-x-1 transition-transform" />
           </button>
 
@@ -94,35 +96,35 @@ export default function Hero({ onOpenRegister }: HeroProps) {
             href="#tracks"
             onClick={() => soundFx.playClick()}
             onMouseEnter={() => soundFx.playHover()}
-            className="w-full sm:w-auto btn-cyber-outline px-8 py-3.5 rounded-xl text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all"
+            className="w-full sm:w-auto btn-cyber-outline px-8 py-3.5 text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all"
           >
             <Terminal className="w-4 h-4 text-[#00f0ff]" />
-            EXPLORE TRACKS
+            [ &gt; EXPLORE_DOMAINS ]
           </a>
         </motion.div>
 
-        {/* Quick Stats Grid */}
+        {/* Technical Telemetry Grid */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.7 }}
-          className="pt-10 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto"
+          className="pt-10 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto font-mono"
         >
           {[
-            { label: 'PRIZE POOL', value: EVENT_DATA.prizePool, icon: Trophy, color: 'text-white' },
-            { label: 'HACKERS', value: EVENT_DATA.totalHackers, icon: Users, color: 'text-[#00f0ff]' },
-            { label: 'DURATION', value: EVENT_DATA.hours, icon: Clock, color: 'text-white' },
-            { label: 'COLLEGES', value: EVENT_DATA.collegesCount, icon: Flame, color: 'text-[#00ff66]' },
+            { label: 'REWARD POOL', value: EVENT_DATA.prizePool, icon: Trophy, color: 'text-white' },
+            { label: 'HACKER TARGET', value: EVENT_DATA.totalHackers, icon: Users, color: 'text-[#00f0ff]' },
+            { label: 'EXECUTION TIME', value: EVENT_DATA.hours, icon: Clock, color: 'text-white' },
+            { label: 'COLLEGE NETWORK', value: EVENT_DATA.collegesCount, icon: Flame, color: 'text-[#00ff41]' },
           ].map((stat) => {
             const Icon = stat.icon;
             return (
               <div
                 key={stat.label}
-                className="cyber-glass p-4 rounded-xl border border-slate-800 hover:border-slate-700 transition-colors text-center group"
+                className="hud-panel p-4 border border-slate-800 hover:border-slate-700 transition-colors text-center group"
               >
                 <Icon className={`w-5 h-5 mx-auto mb-2 ${stat.color} group-hover:scale-110 transition-transform`} />
-                <span className="block text-2xl font-extrabold text-white font-mono">{stat.value}</span>
-                <span className="text-[11px] font-mono tracking-wider text-slate-400 uppercase">{stat.label}</span>
+                <span className="block text-2xl font-extrabold text-white">{stat.value}</span>
+                <span className="text-[10px] tracking-wider text-slate-400 uppercase">{stat.label}</span>
               </div>
             );
           })}

@@ -27,52 +27,57 @@ export default function Navbar({
   const [showSettingsPopover, setShowSettingsPopover] = useState(false);
 
   const navLinks = [
-    { label: 'About', href: '#about' },
-    { label: 'Tracks', href: '#tracks' },
-    { label: 'Prizes', href: '#prizes' },
-    { label: 'Schedule', href: '#timeline' },
-    { label: 'Judges', href: '#judges' },
-    { label: 'Rules', href: '#rules' },
-    { label: 'FAQs', href: '#faq' },
-    { label: 'Arcade', href: '#arcade' },
+    { num: '01', label: 'ABOUT', href: '#about' },
+    { num: '02', label: 'TRACKS', href: '#tracks' },
+    { num: '03', label: 'PRIZES', href: '#prizes' },
+    { num: '04', label: 'TIMELINE', href: '#timeline' },
+    { num: '05', label: 'JUDGES', href: '#judges' },
+    { num: '06', label: 'RULES', href: '#rules' },
+    { num: '07', label: 'FAQS', href: '#faq' },
+    { num: '08', label: 'ARCADE 🎮', href: '#arcade' },
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-[#07090e]/85 border-b border-slate-800/80 transition-all">
+    <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-[#07090e]/90 border-b border-slate-800 font-mono">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         
-        {/* Clean Modern Logo */}
+        {/* Hacker Cockpit Brand Mark */}
         <a
           href="#"
           onMouseEnter={() => soundFx.playHover()}
           onClick={() => soundFx.playClick()}
           className="flex items-center gap-2.5 group"
         >
-          <div className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center group-hover:border-[#00f0ff] transition-all">
+          <div className="w-8 h-8 bg-slate-900 border border-[#00f0ff]/40 flex items-center justify-center group-hover:border-[#00f0ff] transition-all">
             <Terminal className="w-4 h-4 text-[#00f0ff] group-hover:scale-105 transition-transform" />
           </div>
-          <span className="font-mono font-bold text-base text-white tracking-tight">
-            CYBER<span className="text-[#00f0ff]">_RUNNER</span>
-            <span className="text-[10px] text-slate-500 font-mono ml-1.5">v2.6</span>
-          </span>
+          <div className="flex flex-col">
+            <span className="font-mono font-bold text-sm text-white tracking-wider flex items-center gap-1.5">
+              CYBER<span className="text-[#00f0ff]">_RUNNER</span>
+              <span className="text-[10px] px-1.5 py-0.2 bg-slate-900 text-[#00f0ff] border border-[#00f0ff]/30">
+                // 2026
+              </span>
+            </span>
+          </div>
         </a>
 
-        {/* Floating Pill Nav Bar for Desktop */}
-        <nav className="hidden lg:flex items-center gap-1 bg-slate-900/70 border border-slate-800 rounded-full px-3 py-1">
+        {/* HUD Numbered Nav Bar for Desktop */}
+        <nav className="hidden lg:flex items-center gap-1 bg-[#0c0e13] border border-slate-800 px-3 py-1">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
               onMouseEnter={() => soundFx.playHover()}
               onClick={() => soundFx.playClick()}
-              className="text-xs font-mono text-slate-400 hover:text-white hover:bg-slate-800/80 px-3 py-1.5 rounded-full transition-all"
+              className="text-xs font-mono text-slate-400 hover:text-white hover:bg-slate-800/80 px-2.5 py-1 transition-all flex items-center gap-1"
             >
-              {link.label}
+              <span className="text-[#00f0ff]/60 text-[10px]">{link.num}.</span>
+              <span>{link.label}</span>
             </a>
           ))}
         </nav>
 
-        {/* Toolbar Settings & Primary CTA */}
+        {/* Toolbar Settings & Chamfered Primary CTA */}
         <div className="hidden sm:flex items-center gap-3">
           
           {/* Integrated Settings Popover Menu */}
@@ -82,22 +87,22 @@ export default function Navbar({
                 setShowSettingsPopover(!showSettingsPopover);
                 soundFx.playClick();
               }}
-              title="Display & Audio Preferences"
-              className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-slate-700 transition-all flex items-center gap-1.5 text-xs font-mono"
+              title="Display & Audio HUD Controls"
+              className="p-2 bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-[#00f0ff]/40 transition-all flex items-center gap-1.5 text-xs font-mono"
             >
               <Settings2 className="w-4 h-4" />
             </button>
 
             {showSettingsPopover && (
-              <div className="absolute right-0 mt-2 w-52 p-3 rounded-xl cyber-glass border border-slate-800 shadow-2xl space-y-2 font-mono text-xs z-50">
-                <div className="text-[10px] text-slate-500 uppercase tracking-wider font-bold mb-1">Preferences</div>
+              <div className="absolute right-0 mt-2 w-52 p-3 hud-panel border border-[#00f0ff]/30 shadow-2xl space-y-2 font-mono text-xs z-50">
+                <div className="text-[10px] text-[#00f0ff] uppercase tracking-wider font-bold mb-1">// HUD CONTROLS</div>
                 
                 <button
                   onClick={() => {
                     onToggleSound();
                     soundFx.playClick();
                   }}
-                  className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 transition-colors"
+                  className="w-full flex items-center justify-between px-3 py-2 bg-slate-900 hover:bg-slate-800 text-slate-300 transition-colors border border-slate-800"
                 >
                   <span className="flex items-center gap-2">
                     {isMuted ? <VolumeX className="w-3.5 h-3.5 text-slate-500" /> : <Volume2 className="w-3.5 h-3.5 text-[#00f0ff]" />}
@@ -111,7 +116,7 @@ export default function Navbar({
                     onToggleScanlines();
                     soundFx.playClick();
                   }}
-                  className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 transition-colors"
+                  className="w-full flex items-center justify-between px-3 py-2 bg-slate-900 hover:bg-slate-800 text-slate-300 transition-colors border border-slate-800"
                 >
                   <span className="flex items-center gap-2">
                     <Tv className={`w-3.5 h-3.5 ${scanlinesEnabled ? 'text-[#00f0ff]' : 'text-slate-500'}`} />
@@ -125,7 +130,7 @@ export default function Navbar({
                     onToggleCustomCursor();
                     soundFx.playClick();
                   }}
-                  className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 transition-colors"
+                  className="w-full flex items-center justify-between px-3 py-2 bg-slate-900 hover:bg-slate-800 text-slate-300 transition-colors border border-slate-800"
                 >
                   <span className="flex items-center gap-2">
                     <MousePointer className={`w-3.5 h-3.5 ${customCursorEnabled ? 'text-[#00f0ff]' : 'text-slate-500'}`} />
@@ -137,28 +142,28 @@ export default function Navbar({
             )}
           </div>
 
-          {/* Primary CTA */}
+          {/* Chamfered Dog-Eared CTA Button */}
           <button
             onClick={() => {
               soundFx.playModalOpen();
               onOpenRegister();
             }}
             onMouseEnter={() => soundFx.playHover()}
-            className="btn-cyber-primary px-4 py-2 rounded-lg text-xs uppercase font-mono font-extrabold tracking-wider flex items-center gap-2 group"
+            className="btn-cyber-primary px-4 py-2 text-xs uppercase font-mono font-extrabold tracking-wider flex items-center gap-2 group"
           >
-            REGISTER TEAM
+            [ REGISTER_TEAM ]
             <ArrowRight className="w-3.5 h-3.5 text-slate-950 group-hover:translate-x-0.5 transition-transform" />
           </button>
         </div>
 
-        {/* Mobile Hamburger Menu Button */}
+        {/* Mobile Menu Trigger */}
         <div className="flex sm:hidden items-center gap-2">
           <button
             onClick={() => {
               setMobileMenuOpen(!mobileMenuOpen);
               soundFx.playClick();
             }}
-            className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-white"
+            className="p-2 bg-slate-900 border border-slate-800 text-white"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -167,7 +172,7 @@ export default function Navbar({
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="sm:hidden cyber-glass border-b border-slate-800 px-6 py-6 space-y-4 font-mono text-sm">
+        <div className="sm:hidden hud-panel border-b border-slate-800 px-6 py-6 space-y-4 font-mono text-sm">
           <div className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <a
@@ -177,9 +182,10 @@ export default function Navbar({
                   setMobileMenuOpen(false);
                   soundFx.playClick();
                 }}
-                className="text-slate-300 hover:text-white py-2 border-b border-slate-800/60"
+                className="text-slate-300 hover:text-[#00f0ff] py-2 border-b border-slate-800/80 flex items-center justify-between"
               >
-                {link.label}
+                <span>{link.label}</span>
+                <span className="text-xs text-[#00f0ff]">{link.num}</span>
               </a>
             ))}
           </div>
@@ -191,9 +197,9 @@ export default function Navbar({
                 soundFx.playModalOpen();
                 onOpenRegister();
               }}
-              className="w-full btn-cyber-primary py-3 rounded-lg flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider"
+              className="w-full btn-cyber-primary py-3 flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider"
             >
-              REGISTER TEAM NOW
+              [ REGISTER_TEAM_NOW ]
             </button>
           </div>
         </div>

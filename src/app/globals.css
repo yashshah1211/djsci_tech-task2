@@ -3,53 +3,57 @@
 @layer base {
   :root {
     --bg-dark: #07090e;
-    --card-bg: rgba(13, 17, 23, 0.85);
+    --hud-surface: rgba(12, 14, 19, 0.92);
+    --border-cyan: rgba(0, 240, 255, 0.3);
     --neon-cyan: #00f0ff;
-    --neon-green: #00ff66;
+    --matrix-green: #00ff41;
   }
 
   body {
     background-color: var(--bg-dark);
-    color: #e2e8f0;
+    color: #e2e2ea;
     font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
     selection-background-color: #00f0ff;
-    selection-color: #05070a;
+    selection-color: #07090e;
   }
 
-  /* Custom Cyber Scrollbar */
+  /* Technical Scrollbar */
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 6px;
   }
   ::-webkit-scrollbar-track {
     background: #07090e;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1e293b;
-    border-radius: 4px;
-    border: 1px solid rgba(0, 240, 255, 0.3);
+    background: #191c21;
+    border: 1px solid rgba(0, 240, 255, 0.4);
   }
   ::-webkit-scrollbar-thumb:hover {
     background: #00f0ff;
-    box-shadow: 0 0 10px #00f0ff;
   }
 }
 
-/* Background Cyber Grid */
+/* Background Cyber Schematic Grid */
 .cyber-grid {
-  background-size: 40px 40px;
+  background-size: 32px 32px;
   background-image: 
     linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
 }
 
-/* Clean Translucent Panel */
-.cyber-glass {
-  background: rgba(10, 14, 23, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+/* Technical HUD Glass Panel (Zero Border Radius, High Contrast) */
+.hud-panel {
+  background: rgba(12, 14, 19, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+}
+
+.hud-panel:hover {
+  border-color: rgba(0, 240, 255, 0.6);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
 }
 
 /* CRT Scanline Overlay */
@@ -65,21 +69,22 @@
   pointer-events: none;
 }
 
-/* Sleek High-Contrast Cyber Buttons */
+/* Chamfered Dog-Eared Cut Corner Buttons */
 .btn-cyber-primary {
   background-color: #00f0ff;
-  color: #05070a;
+  color: #07090e;
   font-family: var(--font-geist-mono), monospace;
   font-weight: 800;
   border: 1px solid #00f0ff;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
 }
 
 .btn-cyber-primary:hover {
   background-color: #33f3ff;
   transform: translateY(-1px);
-  box-shadow: 0 0 25px rgba(0, 240, 255, 0.5);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
 }
 
 .btn-cyber-outline {
@@ -88,11 +93,20 @@
   font-family: var(--font-geist-mono), monospace;
   font-weight: 700;
   border: 1px solid rgba(0, 240, 255, 0.4);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-cyber-outline:hover {
   background: rgba(0, 240, 255, 0.15);
   border-color: #00f0ff;
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+
+/* Schematic Dashed Separator */
+.schematic-divider {
+  background-image: linear-gradient(to right, rgba(0, 240, 255, 0.3) 50%, transparent 50%);
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+  height: 1px;
 }
