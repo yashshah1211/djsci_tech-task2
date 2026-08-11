@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Volume2, VolumeX, Tv, MousePointer, Menu, X, Terminal, ArrowRight } from 'lucide-react';
+import { Volume2, VolumeX, Tv, MousePointer, Menu, X, Terminal, ArrowRight, Settings2 } from 'lucide-react';
 import { soundFx } from '@/lib/audio';
 
 interface NavbarProps {
@@ -24,6 +24,7 @@ export default function Navbar({
   onToggleCustomCursor,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showSettingsPopover, setShowSettingsPopover] = useState(false);
 
   const navLinks = [
     { label: 'About', href: '#about' },
@@ -33,143 +34,141 @@ export default function Navbar({
     { label: 'Judges', href: '#judges' },
     { label: 'Rules', href: '#rules' },
     { label: 'FAQs', href: '#faq' },
-    { label: 'Arcade 🎮', href: '#arcade' },
+    { label: 'Arcade', href: '#arcade' },
   ];
 
   return (
-    <header className="sticky top-0 z-30 w-full backdrop-blur-md bg-[#07090e]/80 border-b border-[#00f0ff]/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-[#07090e]/85 border-b border-slate-800/80 transition-all">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         
-        {/* Logo */}
+        {/* Clean Modern Logo */}
         <a
           href="#"
           onMouseEnter={() => soundFx.playHover()}
           onClick={() => soundFx.playClick()}
-          className="flex items-center gap-3 group"
+          className="flex items-center gap-2.5 group"
         >
-          <div className="w-10 h-10 rounded-lg bg-[#00f0ff]/10 border border-[#00f0ff]/40 flex items-center justify-center group-hover:border-[#00f0ff] transition-all shadow-[0_0_10px_rgba(0,240,255,0.2)]">
-            <Terminal className="w-5 h-5 text-[#00f0ff] group-hover:scale-110 transition-transform" />
+          <div className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center group-hover:border-[#00f0ff] transition-all">
+            <Terminal className="w-4 h-4 text-[#00f0ff] group-hover:scale-105 transition-transform" />
           </div>
-          <div className="flex flex-col">
-            <span className="font-extrabold text-xl tracking-wider text-white flex items-center gap-1 font-mono">
-              CYBER<span className="text-[#00f0ff] text-glow-cyan">_RUNNER</span>
-              <span className="text-xs px-1.5 py-0.5 rounded bg-[#ff0055]/20 text-[#ff0055] border border-[#ff0055]/40 font-sans">
-                '26
-              </span>
-            </span>
-            <span className="text-[10px] tracking-widest text-slate-400 font-mono uppercase">
-              24H COLLEGE HACKATHON
-            </span>
-          </div>
+          <span className="font-mono font-bold text-base text-white tracking-tight">
+            CYBER<span className="text-[#00f0ff]">_RUNNER</span>
+            <span className="text-[10px] text-slate-500 font-mono ml-1.5">v2.6</span>
+          </span>
         </a>
 
-        {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center gap-6">
+        {/* Floating Pill Nav Bar for Desktop */}
+        <nav className="hidden lg:flex items-center gap-1 bg-slate-900/70 border border-slate-800 rounded-full px-3 py-1">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
               onMouseEnter={() => soundFx.playHover()}
               onClick={() => soundFx.playClick()}
-              className="text-sm font-medium text-slate-300 hover:text-[#00f0ff] transition-colors relative py-1 group font-mono"
+              className="text-xs font-mono text-slate-400 hover:text-white hover:bg-slate-800/80 px-3 py-1.5 rounded-full transition-all"
             >
               {link.label}
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#00f0ff] group-hover:w-full transition-all duration-300 shadow-[0_0_8px_#00f0ff]" />
             </a>
           ))}
         </nav>
 
-        {/* Toolbar & Action Buttons */}
+        {/* Toolbar Settings & Primary CTA */}
         <div className="hidden sm:flex items-center gap-3">
-          {/* Audio Toggle */}
-          <button
-            onClick={() => {
-              onToggleSound();
-              soundFx.playClick();
-            }}
-            title={isMuted ? 'Unmute Cyber SFX' : 'Mute Cyber SFX'}
-            className={`p-2 rounded-lg border transition-all ${
-              isMuted
-                ? 'bg-slate-900/60 border-slate-700 text-slate-500'
-                : 'bg-[#00f0ff]/10 border-[#00f0ff]/40 text-[#00f0ff] shadow-[0_0_10px_rgba(0,240,255,0.2)]'
-            }`}
-          >
-            {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-          </button>
+          
+          {/* Integrated Settings Popover Menu */}
+          <div className="relative">
+            <button
+              onClick={() => {
+                setShowSettingsPopover(!showSettingsPopover);
+                soundFx.playClick();
+              }}
+              title="Display & Audio Preferences"
+              className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-slate-700 transition-all flex items-center gap-1.5 text-xs font-mono"
+            >
+              <Settings2 className="w-4 h-4" />
+            </button>
 
-          {/* CRT Scanlines Toggle */}
-          <button
-            onClick={() => {
-              onToggleScanlines();
-              soundFx.playClick();
-            }}
-            title={scanlinesEnabled ? 'Disable CRT Scanlines' : 'Enable CRT Scanlines'}
-            className={`p-2 rounded-lg border transition-all ${
-              scanlinesEnabled
-                ? 'bg-[#ff0055]/10 border-[#ff0055]/40 text-[#ff0055] shadow-[0_0_10px_rgba(255,0,85,0.2)]'
-                : 'bg-slate-900/60 border-slate-700 text-slate-500'
-            }`}
-          >
-            <Tv className="w-4 h-4" />
-          </button>
+            {showSettingsPopover && (
+              <div className="absolute right-0 mt-2 w-52 p-3 rounded-xl cyber-glass border border-slate-800 shadow-2xl space-y-2 font-mono text-xs z-50">
+                <div className="text-[10px] text-slate-500 uppercase tracking-wider font-bold mb-1">Preferences</div>
+                
+                <button
+                  onClick={() => {
+                    onToggleSound();
+                    soundFx.playClick();
+                  }}
+                  className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 transition-colors"
+                >
+                  <span className="flex items-center gap-2">
+                    {isMuted ? <VolumeX className="w-3.5 h-3.5 text-slate-500" /> : <Volume2 className="w-3.5 h-3.5 text-[#00f0ff]" />}
+                    Audio SFX
+                  </span>
+                  <span className={isMuted ? 'text-slate-500' : 'text-[#00f0ff] font-bold'}>{isMuted ? 'OFF' : 'ON'}</span>
+                </button>
 
-          {/* Custom Cursor Toggle */}
-          <button
-            onClick={() => {
-              onToggleCustomCursor();
-              soundFx.playClick();
-            }}
-            title={customCursorEnabled ? 'Disable Custom Cursor' : 'Enable Custom Cursor'}
-            className={`p-2 rounded-lg border transition-all ${
-              customCursorEnabled
-                ? 'bg-[#ffe600]/10 border-[#ffe600]/40 text-[#ffe600] shadow-[0_0_10px_rgba(255,230,0,0.2)]'
-                : 'bg-slate-900/60 border-slate-700 text-slate-500'
-            }`}
-          >
-            <MousePointer className="w-4 h-4" />
-          </button>
+                <button
+                  onClick={() => {
+                    onToggleScanlines();
+                    soundFx.playClick();
+                  }}
+                  className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 transition-colors"
+                >
+                  <span className="flex items-center gap-2">
+                    <Tv className={`w-3.5 h-3.5 ${scanlinesEnabled ? 'text-[#00f0ff]' : 'text-slate-500'}`} />
+                    CRT Scanlines
+                  </span>
+                  <span className={scanlinesEnabled ? 'text-[#00f0ff] font-bold' : 'text-slate-500'}>{scanlinesEnabled ? 'ON' : 'OFF'}</span>
+                </button>
 
-          {/* Register Button */}
+                <button
+                  onClick={() => {
+                    onToggleCustomCursor();
+                    soundFx.playClick();
+                  }}
+                  className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-slate-300 transition-colors"
+                >
+                  <span className="flex items-center gap-2">
+                    <MousePointer className={`w-3.5 h-3.5 ${customCursorEnabled ? 'text-[#00f0ff]' : 'text-slate-500'}`} />
+                    Custom Cursor
+                  </span>
+                  <span className={customCursorEnabled ? 'text-[#00f0ff] font-bold' : 'text-slate-500'}>{customCursorEnabled ? 'ON' : 'OFF'}</span>
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Primary CTA */}
           <button
             onClick={() => {
               soundFx.playModalOpen();
               onOpenRegister();
             }}
             onMouseEnter={() => soundFx.playHover()}
-            className="btn-cyber-primary px-5 py-2.5 rounded-lg flex items-center gap-2 text-xs uppercase tracking-wider font-extrabold group"
+            className="btn-cyber-primary px-4 py-2 rounded-lg text-xs uppercase font-mono font-extrabold tracking-wider flex items-center gap-2 group"
           >
             REGISTER TEAM
-            <ArrowRight className="w-3.5 h-3.5 text-black group-hover:translate-x-0.5 transition-transform" />
+            <ArrowRight className="w-3.5 h-3.5 text-slate-950 group-hover:translate-x-0.5 transition-transform" />
           </button>
         </div>
 
-        {/* Mobile Hamburger Button */}
+        {/* Mobile Hamburger Menu Button */}
         <div className="flex sm:hidden items-center gap-2">
-          <button
-            onClick={() => {
-              onToggleSound();
-              soundFx.playClick();
-            }}
-            className="p-2 rounded-lg bg-slate-900 border border-slate-700 text-[#00f0ff]"
-          >
-            {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-          </button>
           <button
             onClick={() => {
               setMobileMenuOpen(!mobileMenuOpen);
               soundFx.playClick();
             }}
-            className="p-2 rounded-lg bg-slate-900 border border-[#00f0ff]/40 text-[#00f0ff]"
+            className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-white"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="sm:hidden cyber-glass border-b border-[#00f0ff]/30 px-6 py-6 space-y-4">
-          <div className="flex flex-col gap-3 font-mono">
+        <div className="sm:hidden cyber-glass border-b border-slate-800 px-6 py-6 space-y-4 font-mono text-sm">
+          <div className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <a
                 key={link.label}
@@ -178,7 +177,7 @@ export default function Navbar({
                   setMobileMenuOpen(false);
                   soundFx.playClick();
                 }}
-                className="text-slate-200 hover:text-[#00f0ff] text-lg font-medium py-1 border-b border-slate-800/60"
+                className="text-slate-300 hover:text-white py-2 border-b border-slate-800/60"
               >
                 {link.label}
               </a>
