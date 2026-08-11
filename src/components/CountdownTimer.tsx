@@ -43,8 +43,8 @@ export default function CountdownTimer() {
     return (
       <div className="flex items-center justify-center gap-3 sm:gap-6 py-4 font-mono">
         {['DAYS', 'HOURS', 'MINS', 'SECS'].map((label) => (
-          <div key={label} className="cyber-glass px-4 py-3 rounded-lg border border-[#00f0ff]/30 text-center min-w-[70px]">
-            <span className="text-2xl sm:text-4xl font-extrabold text-[#00f0ff]">00</span>
+          <div key={label} className="cyber-glass px-4 py-3 rounded-lg border border-slate-800 text-center min-w-[70px]">
+            <span className="text-2xl sm:text-4xl font-extrabold text-white">00</span>
             <span className="block text-[10px] sm:text-xs text-slate-400 mt-1 uppercase">{label}</span>
           </div>
         ))}
@@ -63,12 +63,8 @@ export default function CountdownTimer() {
     <div className="flex items-center justify-center gap-2 sm:gap-5 py-4 font-mono">
       {timeBlocks.map((block, idx) => (
         <React.Fragment key={block.label}>
-          <div className="cyber-glass px-3 sm:px-5 py-3 sm:py-4 rounded-xl border border-[#00f0ff]/30 text-center min-w-[68px] sm:min-w-[90px] relative group hover:border-[#00f0ff] transition-colors shadow-[0_0_15px_rgba(0,240,255,0.1)]">
-            {/* Glow corner accent */}
-            <div className="absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-[#ff0055]" />
-            <div className="absolute bottom-0 left-0 w-2 h-2 border-b-2 border-l-2 border-[#00f0ff]" />
-
-            <span className="text-2xl sm:text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-[#00f0ff] text-glow-cyan">
+          <div className="cyber-glass px-3 sm:px-5 py-3 sm:py-4 rounded-xl border border-slate-800 text-center min-w-[68px] sm:min-w-[90px] relative group hover:border-[#00f0ff]/50 transition-colors shadow-sm">
+            <span className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white font-mono">
               {String(block.value).padStart(2, '0')}
             </span>
             <span className="block text-[9px] sm:text-xs font-semibold text-slate-400 mt-1 tracking-widest uppercase">
@@ -77,7 +73,7 @@ export default function CountdownTimer() {
           </div>
 
           {idx < timeBlocks.length - 1 && (
-            <span className="text-xl sm:text-3xl font-extrabold text-[#ff0055] animate-pulse">
+            <span className="text-xl sm:text-3xl font-extrabold text-slate-600">
               :
             </span>
           )}

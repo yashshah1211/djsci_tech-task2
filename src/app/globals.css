@@ -3,11 +3,8 @@
 @layer base {
   :root {
     --bg-dark: #07090e;
-    --card-bg: rgba(13, 17, 23, 0.75);
-    --border-cyan: rgba(0, 240, 255, 0.25);
+    --card-bg: rgba(13, 17, 23, 0.85);
     --neon-cyan: #00f0ff;
-    --neon-pink: #ff0055;
-    --neon-yellow: #ffe600;
     --neon-green: #00ff66;
   }
 
@@ -16,8 +13,8 @@
     color: #e2e8f0;
     font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
-    selection-background-color: #ff0055;
-    selection-color: #ffffff;
+    selection-background-color: #00f0ff;
+    selection-color: #05070a;
   }
 
   /* Custom Cyber Scrollbar */
@@ -42,37 +39,17 @@
 .cyber-grid {
   background-size: 40px 40px;
   background-image: 
-    linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
 }
 
-/* Glassmorphism Panel */
+/* Clean Translucent Panel */
 .cyber-glass {
   background: rgba(10, 14, 23, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 240, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
-}
-
-.cyber-glass-pink {
-  background: rgba(20, 10, 23, 0.85);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 0, 85, 0.25);
-  box-shadow: 0 8px 32px 0 rgba(255, 0, 85, 0.15);
-}
-
-/* Neon Text Glow */
-.text-glow-cyan {
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.6), 0 0 20px rgba(0, 240, 255, 0.4);
-}
-
-.text-glow-pink {
-  text-shadow: 0 0 10px rgba(255, 0, 85, 0.6), 0 0 20px rgba(255, 0, 85, 0.4);
-}
-
-.text-glow-yellow {
-  text-shadow: 0 0 10px rgba(255, 230, 0, 0.6), 0 0 20px rgba(255, 230, 0, 0.4);
 }
 
 /* CRT Scanline Overlay */
@@ -81,14 +58,14 @@
     to bottom,
     rgba(255,255,255,0),
     rgba(255,255,255,0) 50%,
-    rgba(0, 0, 0, 0.3) 50%,
-    rgba(0, 0, 0, 0.3)
+    rgba(0, 0, 0, 0.25) 50%,
+    rgba(0, 0, 0, 0.25)
   );
   background-size: 100% 4px;
   pointer-events: none;
 }
 
-/* Sleek Cyber Buttons */
+/* Sleek High-Contrast Cyber Buttons */
 .btn-cyber-primary {
   background-color: #00f0ff;
   color: #05070a;
@@ -96,29 +73,13 @@
   font-weight: 800;
   border: 1px solid #00f0ff;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
 }
 
 .btn-cyber-primary:hover {
   background-color: #33f3ff;
   transform: translateY(-1px);
-  box-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
-}
-
-.btn-cyber-pink {
-  background-color: #ff0055;
-  color: #ffffff;
-  font-family: var(--font-geist-mono), monospace;
-  font-weight: 800;
-  border: 1px solid #ff0055;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 0 15px rgba(255, 0, 85, 0.3);
-}
-
-.btn-cyber-pink:hover {
-  background-color: #ff2a70;
-  transform: translateY(-1px);
-  box-shadow: 0 0 25px rgba(255, 0, 85, 0.6);
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.5);
 }
 
 .btn-cyber-outline {
@@ -133,5 +94,5 @@
 .btn-cyber-outline:hover {
   background: rgba(0, 240, 255, 0.15);
   border-color: #00f0ff;
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
 }

@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, Sparkles, User, Mail, Phone, School, Code2, CheckCircle2, ChevronRight, ChevronLeft, Trophy, AlertCircle } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { X, Sparkles, CheckCircle2, ChevronRight, ChevronLeft, AlertCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { TRACKS } from '@/lib/data';
 import { RegistrationFormData } from '@/lib/types';
@@ -98,7 +98,7 @@ export default function RegisterModal({ isOpen, onClose, preselectedTrackId }: R
         particleCount: 120,
         spread: 80,
         origin: { y: 0.6 },
-        colors: ['#00f0ff', '#ff0055', '#ffe600', '#00ff66'],
+        colors: ['#00f0ff', '#ffffff', '#00ff66'],
       });
     } catch {
       // Confetti fallback
@@ -110,10 +110,10 @@ export default function RegisterModal({ isOpen, onClose, preselectedTrackId }: R
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
       <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
+        initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.9 }}
-        className="cyber-glass max-w-2xl w-full p-6 sm:p-8 rounded-2xl border border-[#00f0ff]/40 shadow-[0_0_40px_rgba(0,240,255,0.2)] relative my-8"
+        exit={{ opacity: 0, scale: 0.95 }}
+        className="cyber-glass max-w-2xl w-full p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-2xl relative my-8"
       >
         {/* Close Button */}
         <button
@@ -131,11 +131,11 @@ export default function RegisterModal({ isOpen, onClose, preselectedTrackId }: R
             {/* Header & Step Wizard Bar */}
             <div className="space-y-4 mb-6">
               <div className="flex items-center gap-2 text-[#00f0ff] font-mono text-xs font-bold uppercase">
-                <Sparkles className="w-4 h-4 text-[#ff0055]" />
+                <Sparkles className="w-4 h-4 text-[#00f0ff]" />
                 CYBER_RUNNER 2026 TEAM REGISTRATION
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-white font-mono">
-                REGISTER <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f0ff] to-[#ff0055]">YOUR TEAM</span>
+                REGISTER <span className="text-[#00f0ff]">YOUR TEAM</span>
               </h2>
 
               {/* Steps Progress Pills */}
@@ -174,7 +174,7 @@ export default function RegisterModal({ isOpen, onClose, preselectedTrackId }: R
 
             {/* Error Message Alert */}
             {errorMsg && (
-              <div className="mb-4 p-3 rounded-lg bg-[#ff0055]/10 border border-[#ff0055]/40 text-[#ff0055] text-xs font-mono flex items-center gap-2">
+              <div className="mb-4 p-3 rounded-lg bg-red-950/40 border border-red-800 text-red-300 text-xs font-mono flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{errorMsg}</span>
               </div>
@@ -335,7 +335,7 @@ export default function RegisterModal({ isOpen, onClose, preselectedTrackId }: R
                   </div>
 
                   <div className="space-y-3 pt-2">
-                    <h4 className="text-xs font-mono text-[#ff0055] uppercase font-bold">Member 3 Details (Optional)</h4>
+                    <h4 className="text-xs font-mono text-slate-400 uppercase font-bold">Member 3 Details (Optional)</h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <input
                         type="text"
@@ -357,7 +357,7 @@ export default function RegisterModal({ isOpen, onClose, preselectedTrackId }: R
                   </div>
 
                   <div className="space-y-3 pt-2">
-                    <h4 className="text-xs font-mono text-[#ffe600] uppercase font-bold">Member 4 Details (Optional)</h4>
+                    <h4 className="text-xs font-mono text-slate-400 uppercase font-bold">Member 4 Details (Optional)</h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <input
                         type="text"
@@ -432,9 +432,9 @@ export default function RegisterModal({ isOpen, onClose, preselectedTrackId }: R
                 ) : (
                   <button
                     type="submit"
-                    className="btn-cyber-pink px-8 py-3 rounded-xl text-xs uppercase font-extrabold tracking-wider flex items-center gap-2 shadow-[0_0_20px_rgba(255,0,85,0.4)]"
+                    className="btn-cyber-primary px-8 py-3 rounded-xl text-xs uppercase font-extrabold tracking-wider flex items-center gap-2"
                   >
-                    <Sparkles className="w-4 h-4" /> Complete Registration
+                    Complete Registration
                   </button>
                 )}
               </div>
@@ -444,11 +444,11 @@ export default function RegisterModal({ isOpen, onClose, preselectedTrackId }: R
         ) : (
           /* SUCCESS VIEW */
           <div className="text-center py-8 space-y-5 font-mono">
-            <div className="w-20 h-20 rounded-full bg-[#00ff66]/20 border-2 border-[#00ff66] flex items-center justify-center mx-auto shadow-[0_0_30px_#00ff66] animate-bounce">
+            <div className="w-20 h-20 rounded-full bg-[#00ff66]/20 border-2 border-[#00ff66] flex items-center justify-center mx-auto shadow-sm">
               <CheckCircle2 className="w-10 h-10 text-[#00ff66]" />
             </div>
 
-            <h3 className="text-3xl font-black text-white text-glow-cyan">
+            <h3 className="text-3xl font-black text-white">
               TEAM REGISTRATION CONFIRMED! ⚡
             </h3>
 

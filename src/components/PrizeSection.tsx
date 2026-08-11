@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Trophy, Gift, Award, Sparkles, CheckCircle, ShieldCheck } from 'lucide-react';
+import { Trophy, Gift, CheckCircle } from 'lucide-react';
 import { PRIZES, EVENT_DATA } from '@/lib/data';
 import { soundFx } from '@/lib/audio';
 
@@ -12,11 +12,11 @@ export default function PrizeSection({ onOpenRegister }: { onOpenRegister: () =>
       
       {/* Header */}
       <div className="text-center space-y-4 max-w-3xl mx-auto mb-16">
-        <span className="text-xs font-mono font-bold tracking-widest text-[#ffe600] uppercase px-3 py-1 rounded-full bg-[#ffe600]/10 border border-[#ffe600]/30">
+        <span className="text-xs font-mono font-bold tracking-widest text-[#00f0ff] uppercase px-3 py-1 rounded-full bg-[#00f0ff]/10 border border-[#00f0ff]/30">
           // REWARDS & RECOGNITION
         </span>
         <h2 className="text-3xl sm:text-5xl font-black text-white font-mono">
-          PRIZE <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffe600] via-[#00f0ff] to-[#ff0055]">POOL ({EVENT_DATA.prizePool})</span>
+          PRIZE <span className="text-[#00f0ff]">POOL ({EVENT_DATA.prizePool})</span>
         </h2>
         <p className="text-slate-300 text-base sm:text-lg font-sans">
           Compete for over $10,000 in total cash rewards, track bounties, cloud credits, hardware kits, and fast-tracked internship interviews.
@@ -30,31 +30,31 @@ export default function PrizeSection({ onOpenRegister }: { onOpenRegister: () =>
           return (
             <motion.div
               key={prize.rank}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.15 }}
+              transition={{ duration: 0.5, delay: idx * 0.15 }}
               onMouseEnter={() => soundFx.playHover()}
-              className={`cyber-glass p-8 rounded-2xl border ${prize.border} transition-all duration-300 relative flex flex-col justify-between ${
-                isFirst ? 'md:-translate-y-4 bg-gradient-to-b from-[#121520] to-[#181308] shadow-[0_0_40px_rgba(255,230,0,0.15)]' : ''
-              }`}
+              className={`cyber-glass p-8 rounded-2xl border ${
+                isFirst ? 'border-[#00f0ff]/60 shadow-lg' : 'border-slate-800'
+              } transition-all duration-300 relative flex flex-col justify-between`}
             >
               {/* Badge */}
               <div className="flex justify-between items-center mb-6">
-                <span className={`text-xs font-mono font-bold px-3 py-1 rounded-full text-black bg-gradient-to-r ${prize.color}`}>
+                <span className="text-xs font-mono font-bold px-3 py-1 rounded-full text-slate-950 bg-[#00f0ff]">
                   {prize.badge}
                 </span>
-                <Trophy className={`w-8 h-8 ${isFirst ? 'text-[#ffe600] animate-bounce' : 'text-slate-400'}`} />
+                <Trophy className={`w-7 h-7 ${isFirst ? 'text-[#00f0ff]' : 'text-slate-400'}`} />
               </div>
 
               <div className="space-y-3">
                 <span className="text-xs font-mono text-slate-400 uppercase tracking-widest block">
                   {prize.rank}
                 </span>
-                <div className={`text-4xl sm:text-5xl font-black font-mono text-transparent bg-clip-text bg-gradient-to-r ${prize.color}`}>
+                <div className="text-4xl sm:text-5xl font-black font-mono text-white">
                   {prize.amount}
                 </div>
-                <h3 className="text-xl font-bold text-white font-mono">
+                <h3 className="text-xl font-bold text-[#00f0ff] font-mono">
                   {prize.title}
                 </h3>
 
@@ -75,7 +75,7 @@ export default function PrizeSection({ onOpenRegister }: { onOpenRegister: () =>
                     onOpenRegister();
                   }}
                   className={`w-full py-3 rounded-xl font-mono text-xs uppercase tracking-wider font-extrabold ${
-                    isFirst ? 'btn-cyber-primary text-black' : 'cyber-glass border border-slate-700 text-white hover:border-[#00f0ff]'
+                    isFirst ? 'btn-cyber-primary' : 'btn-cyber-outline'
                   }`}
                 >
                   Claim Victory
@@ -88,23 +88,23 @@ export default function PrizeSection({ onOpenRegister }: { onOpenRegister: () =>
 
       {/* Special Category Awards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {PRIZES.slice(3).map((prize, idx) => (
+        {PRIZES.slice(3).map((prize) => (
           <motion.div
             key={prize.rank}
-            initial={{ opacity: 0, x: idx % 2 === 0 ? -20 : 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             onMouseEnter={() => soundFx.playHover()}
-            className="cyber-glass p-6 rounded-xl border border-slate-800 hover:border-[#00f0ff]/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+            className="cyber-glass p-6 rounded-xl border border-slate-800 hover:border-slate-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           >
             <div className="space-y-1">
-              <span className={`text-[10px] font-mono px-2.5 py-0.5 rounded text-black font-bold bg-gradient-to-r ${prize.color}`}>
+              <span className="text-[10px] font-mono px-2.5 py-0.5 rounded text-slate-950 font-bold bg-white">
                 {prize.badge}
               </span>
               <h4 className="text-lg font-bold text-white font-mono mt-1">{prize.rank}</h4>
               <p className="text-xs text-slate-400">{prize.title} • {prize.perks.join(' | ')}</p>
             </div>
-            <span className={`text-3xl font-black font-mono text-transparent bg-clip-text bg-gradient-to-r ${prize.color} shrink-0`}>
+            <span className="text-3xl font-black font-mono text-white shrink-0">
               {prize.amount}
             </span>
           </motion.div>
@@ -112,9 +112,9 @@ export default function PrizeSection({ onOpenRegister }: { onOpenRegister: () =>
       </div>
 
       {/* Additional Swag & Bounties Strip */}
-      <div className="mt-10 p-6 rounded-2xl cyber-glass border border-[#00f0ff]/30 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div className="mt-10 p-6 rounded-2xl cyber-glass border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-[#00f0ff]/10 border border-[#00f0ff]/40 flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center shrink-0">
             <Gift className="w-6 h-6 text-[#00f0ff]" />
           </div>
           <div>
@@ -129,7 +129,7 @@ export default function PrizeSection({ onOpenRegister }: { onOpenRegister: () =>
             soundFx.playModalOpen();
             onOpenRegister();
           }}
-          className="btn-cyber-pink px-6 py-3 rounded-xl font-mono text-xs uppercase font-bold shrink-0"
+          className="btn-cyber-primary px-6 py-3 rounded-xl font-mono text-xs uppercase font-bold shrink-0"
         >
           Join The Competition
         </button>

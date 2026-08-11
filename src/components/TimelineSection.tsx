@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Clock, MapPin, User, Calendar, Utensils, Zap, Code, Award, Flame } from 'lucide-react';
+import { Clock, MapPin, User, Utensils, Zap, Code, Award, Flame } from 'lucide-react';
 import { SCHEDULE } from '@/lib/data';
 import { soundFx } from '@/lib/audio';
 
@@ -16,10 +16,10 @@ const categoryIcons: Record<string, React.ElementType> = {
 
 const categoryColors: Record<string, string> = {
   Keynote: 'text-[#00f0ff] border-[#00f0ff]/40 bg-[#00f0ff]/10',
-  Hack: 'text-[#ff0055] border-[#ff0055]/40 bg-[#ff0055]/10',
-  Workshop: 'text-[#ffe600] border-[#ffe600]/40 bg-[#ffe600]/10',
-  Food: 'text-[#00ff66] border-[#00ff66]/40 bg-[#00ff66]/10',
-  Deadline: 'text-purple-400 border-purple-400/40 bg-purple-400/10',
+  Hack: 'text-white border-slate-700 bg-slate-900',
+  Workshop: 'text-[#00ff66] border-[#00ff66]/40 bg-[#00ff66]/10',
+  Food: 'text-slate-300 border-slate-700 bg-slate-900',
+  Deadline: 'text-white border-slate-700 bg-slate-900',
 };
 
 export default function TimelineSection() {
@@ -40,7 +40,7 @@ export default function TimelineSection() {
           // 24-HOUR EVENT ROADMAP
         </span>
         <h2 className="text-3xl sm:text-5xl font-black text-white font-mono">
-          HACKATHON <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f0ff] via-[#ff0055] to-[#ffe600]">TIMELINE</span>
+          HACKATHON <span className="text-[#00f0ff]">TIMELINE</span>
         </h2>
         <p className="text-slate-300 text-base sm:text-lg font-sans">
           Track the 24-hour journey from opening keynotes and mentor check-ins to midnight snacks, code freeze, and grand awards.
@@ -57,18 +57,18 @@ export default function TimelineSection() {
               }}
               className={`px-5 py-2 rounded-lg font-bold transition-all ${
                 filterDay === day
-                  ? 'bg-[#00f0ff] text-black shadow-[0_0_15px_rgba(0,240,255,0.4)]'
+                  ? 'bg-[#00f0ff] text-slate-950 shadow-sm'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              {day === 'All' ? 'FULL 24H SCHEDULE' : `DAY 1 (${day})` === `DAY 1 (${day})` && day === 'Oct 24' ? 'DAY 1 (OCT 24)' : 'DAY 2 (OCT 25)'}
+              {day === 'All' ? 'FULL 24H SCHEDULE' : day === 'Oct 24' ? 'DAY 1 (OCT 24)' : 'DAY 2 (OCT 25)'}
             </button>
           ))}
         </div>
       </div>
 
       {/* Timeline Stream */}
-      <div className="relative border-l-2 border-[#00f0ff]/30 ml-4 sm:ml-32 space-y-8">
+      <div className="relative border-l-2 border-slate-800 ml-4 sm:ml-32 space-y-8">
         {filteredSchedule.map((item, idx) => {
           const Icon = categoryIcons[item.category] || Clock;
           const badgeStyle = categoryColors[item.category] || 'text-slate-300 border-slate-700 bg-slate-900';
@@ -76,7 +76,7 @@ export default function TimelineSection() {
           return (
             <motion.div
               key={item.title + item.time}
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -15 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: idx * 0.05 }}
@@ -84,7 +84,7 @@ export default function TimelineSection() {
               className="relative pl-6 sm:pl-10 group"
             >
               {/* Timeline Dot Indicator */}
-              <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#07090e] border-2 border-[#00f0ff] group-hover:scale-125 group-hover:border-[#ff0055] transition-all shadow-[0_0_10px_#00f0ff]" />
+              <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#07090e] border-2 border-slate-600 group-hover:border-[#00f0ff] transition-all" />
 
               {/* Time pill for desktop */}
               <div className="hidden sm:block absolute -left-36 top-1 text-right w-28 font-mono text-xs text-[#00f0ff] font-bold">
@@ -92,7 +92,7 @@ export default function TimelineSection() {
               </div>
 
               {/* Card Container */}
-              <div className="cyber-glass p-6 rounded-xl border border-slate-800 hover:border-[#00f0ff]/40 transition-all space-y-3">
+              <div className="cyber-glass p-6 rounded-xl border border-slate-800 hover:border-slate-700 transition-all space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="sm:hidden font-mono text-xs text-[#00f0ff] font-bold">
                     {item.time}
@@ -112,13 +112,13 @@ export default function TimelineSection() {
                 <div className="flex flex-wrap gap-4 text-xs font-mono text-slate-400 pt-2 border-t border-slate-800/80">
                   {item.stage && (
                     <span className="flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#ff0055]" />
+                      <MapPin className="w-3.5 h-3.5 text-slate-400" />
                       {item.stage}
                     </span>
                   )}
                   {item.speaker && (
                     <span className="flex items-center gap-1">
-                      <User className="w-3.5 h-3.5 text-[#ffe600]" />
+                      <User className="w-3.5 h-3.5 text-slate-400" />
                       {item.speaker}
                     </span>
                   )}

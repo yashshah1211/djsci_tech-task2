@@ -15,11 +15,11 @@ export default function SponsorsSection() {
       
       {/* Header */}
       <div className="text-center space-y-4 max-w-3xl mx-auto mb-16">
-        <span className="text-xs font-mono font-bold tracking-widest text-[#00ff66] uppercase px-3 py-1 rounded-full bg-[#00ff66]/10 border border-[#00ff66]/30">
+        <span className="text-xs font-mono font-bold tracking-widest text-[#00f0ff] uppercase px-3 py-1 rounded-full bg-[#00f0ff]/10 border border-[#00f0ff]/30">
           // POWERED BY INDUSTRY GIANTS
         </span>
         <h2 className="text-3xl sm:text-5xl font-black text-white font-mono">
-          SPONSORS & <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00ff66] via-[#00f0ff] to-[#ffe600]">PARTNERS</span>
+          SPONSORS & <span className="text-[#00f0ff]">PARTNERS</span>
         </h2>
         <p className="text-slate-300 text-base sm:text-lg font-sans">
           Supported by leading global infrastructure providers, developer tooling platforms, and student tech communities.

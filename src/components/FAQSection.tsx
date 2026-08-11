@@ -30,7 +30,7 @@ export default function FAQSection() {
           // FREQUENTLY ASKED QUESTIONS
         </span>
         <h2 className="text-3xl sm:text-5xl font-black text-white font-mono">
-          GOT <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f0ff] via-[#ff0055] to-[#ffe600]">QUESTIONS?</span>
+          GOT <span className="text-[#00f0ff]">QUESTIONS?</span>
         </h2>
         <p className="text-slate-300 text-base sm:text-lg font-sans">
           Everything you need to know about eligibility, venue logistics, teams, and project submissions.
@@ -59,7 +59,7 @@ export default function FAQSection() {
                 }}
                 className={`px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold transition-all ${
                   selectedCategory === cat
-                    ? 'bg-[#00f0ff] text-black shadow-[0_0_12px_rgba(0,240,255,0.4)]'
+                    ? 'bg-[#00f0ff] text-slate-950 shadow-sm'
                     : 'cyber-glass text-slate-400 hover:text-white border border-slate-800'
                 }`}
               >
@@ -83,7 +83,7 @@ export default function FAQSection() {
             return (
               <div
                 key={faq.id}
-                className="cyber-glass rounded-xl border border-slate-800 hover:border-[#00f0ff]/30 transition-colors overflow-hidden"
+                className="cyber-glass rounded-xl border border-slate-800 hover:border-slate-700 transition-colors overflow-hidden"
               >
                 <button
                   onClick={() => {
@@ -100,7 +100,7 @@ export default function FAQSection() {
                   </span>
                   <ChevronDown
                     className={`w-5 h-5 text-[#00f0ff] shrink-0 transition-transform duration-300 ${
-                      isOpen ? 'rotate-180 text-[#ff0055]' : ''
+                      isOpen ? 'rotate-180 text-white' : ''
                     }`}
                   />
                 </button>

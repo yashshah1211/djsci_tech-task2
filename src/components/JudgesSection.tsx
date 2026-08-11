@@ -21,11 +21,11 @@ export default function JudgesSection() {
       
       {/* Header */}
       <div className="text-center space-y-4 max-w-3xl mx-auto mb-16">
-        <span className="text-xs font-mono font-bold tracking-widest text-[#ff0055] uppercase px-3 py-1 rounded-full bg-[#ff0055]/10 border border-[#ff0055]/30">
+        <span className="text-xs font-mono font-bold tracking-widest text-[#00f0ff] uppercase px-3 py-1 rounded-full bg-[#00f0ff]/10 border border-[#00f0ff]/30">
           // EXPERT EVALUATORS & MENTORS
         </span>
         <h2 className="text-3xl sm:text-5xl font-black text-white font-mono">
-          JUDGES & <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff0055] via-[#00f0ff] to-[#ffe600]">MENTORS</span>
+          JUDGES & <span className="text-[#00f0ff]">MENTORS</span>
         </h2>
         <p className="text-slate-300 text-base sm:text-lg font-sans">
           Evaluated by industry leaders, staff researchers, open-source creators, and engineering executives from OpenAI, Vercel, Supabase, Google, and Solana.
@@ -42,7 +42,7 @@ export default function JudgesSection() {
               }}
               className={`px-4 py-2 rounded-lg font-mono text-xs font-bold transition-all ${
                 selectedCategory === cat
-                  ? 'bg-[#ff0055] text-white shadow-[0_0_15px_rgba(255,0,85,0.4)]'
+                  ? 'bg-[#00f0ff] text-slate-950 shadow-sm'
                   : 'cyber-glass text-slate-400 hover:text-white border border-slate-800'
               }`}
             >
@@ -57,16 +57,16 @@ export default function JudgesSection() {
         {filteredJudges.map((judge, idx) => (
           <motion.div
             key={judge.id}
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: idx * 0.08 }}
             onMouseEnter={() => soundFx.playHover()}
-            className="cyber-glass p-6 rounded-2xl border border-slate-800 hover:border-[#ff0055]/40 transition-all duration-300 group flex flex-col justify-between"
+            className="cyber-glass p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition-all duration-300 group flex flex-col justify-between"
           >
             <div className="space-y-4">
               <div className="flex items-center gap-4">
-                <div className="relative w-16 h-16 rounded-xl overflow-hidden border-2 border-[#00f0ff]/40 shrink-0 group-hover:scale-105 transition-transform">
+                <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-slate-700 shrink-0 group-hover:scale-105 transition-transform">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={judge.avatar}
@@ -80,7 +80,7 @@ export default function JudgesSection() {
                   </h3>
                   <p className="text-xs text-[#00f0ff] font-mono">{judge.role}</p>
                   <div className="flex items-center gap-1 text-xs text-slate-400 font-mono mt-0.5">
-                    <Briefcase className="w-3 h-3 text-[#ff0055]" />
+                    <Briefcase className="w-3 h-3 text-slate-400" />
                     <span>{judge.company}</span>
                   </div>
                 </div>
@@ -126,7 +126,7 @@ export default function JudgesSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => soundFx.playClick()}
-                    className="text-slate-400 hover:text-[#ff0055] transition-colors"
+                    className="text-slate-400 hover:text-white transition-colors"
                   >
                     <Share2 className="w-4 h-4" />
                   </a>

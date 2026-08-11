@@ -22,11 +22,11 @@ export default function TracksSection({ onSelectTrack }: { onSelectTrack: (track
       
       {/* Header */}
       <div className="text-center space-y-4 max-w-3xl mx-auto mb-16">
-        <span className="text-xs font-mono font-bold tracking-widest text-[#ff0055] uppercase px-3 py-1 rounded-full bg-[#ff0055]/10 border border-[#ff0055]/30">
+        <span className="text-xs font-mono font-bold tracking-widest text-[#00f0ff] uppercase px-3 py-1 rounded-full bg-[#00f0ff]/10 border border-[#00f0ff]/30">
           // CHOOSE YOUR MATRIX DOMAIN
         </span>
         <h2 className="text-3xl sm:text-5xl font-black text-white font-mono">
-          HACKATHON <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f0ff] via-[#ff0055] to-[#ffe600]">TRACKS</span>
+          HACKATHON <span className="text-[#00f0ff]">TRACKS</span>
         </h2>
         <p className="text-slate-300 text-base sm:text-lg font-sans">
           Select your battlefield. Whether you're building autonomous synthetic agents or retro WebGL arcade games, there's a specialized track for your team.
@@ -40,36 +40,20 @@ export default function TracksSection({ onSelectTrack }: { onSelectTrack: (track
           return (
             <motion.div
               key={track.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               onMouseEnter={() => soundFx.playHover()}
-              className="cyber-glass p-8 rounded-2xl border border-slate-800 hover:border-[#00f0ff]/60 transition-all duration-300 relative group flex flex-col justify-between"
-              style={{
-                boxShadow: `0 10px 30px -10px ${track.bgGlow}`,
-              }}
+              className="cyber-glass p-8 rounded-2xl border border-slate-800 hover:border-[#00f0ff]/50 transition-all duration-300 relative group flex flex-col justify-between"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <div
-                    className="w-14 h-14 rounded-xl flex items-center justify-center border"
-                    style={{
-                      backgroundColor: `${track.color}15`,
-                      borderColor: `${track.color}40`,
-                    }}
-                  >
-                    <Icon className="w-7 h-7" style={{ color: track.color }} />
+                  <div className="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center">
+                    <Icon className="w-6 h-6 text-[#00f0ff]" />
                   </div>
 
-                  <span
-                    className="text-xs font-mono px-3 py-1 rounded-full font-bold border"
-                    style={{
-                      color: track.color,
-                      borderColor: `${track.color}40`,
-                      backgroundColor: `${track.color}10`,
-                    }}
-                  >
+                  <span className="text-xs font-mono px-3 py-1 rounded-full font-bold border border-slate-700 bg-slate-900 text-white">
                     {track.prizes}
                   </span>
                 </div>
@@ -92,7 +76,7 @@ export default function TracksSection({ onSelectTrack }: { onSelectTrack: (track
                   {track.topics.map((topic) => (
                     <span
                       key={topic}
-                      className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-900/90 text-slate-300 border border-slate-800"
+                      className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800"
                     >
                       #{topic}
                     </span>
@@ -101,7 +85,7 @@ export default function TracksSection({ onSelectTrack }: { onSelectTrack: (track
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-6 mt-6 border-t border-slate-800/80 flex items-center justify-between">
+              <div className="pt-6 mt-6 border-t border-slate-800 flex items-center justify-between">
                 <button
                   onClick={() => {
                     setSelectedTrack(track);
@@ -139,7 +123,7 @@ export default function TracksSection({ onSelectTrack }: { onSelectTrack: (track
             </button>
 
             <div className="flex items-center gap-3">
-              <Trophy className="w-8 h-8 text-[#ffe600]" />
+              <Trophy className="w-8 h-8 text-white" />
               <div>
                 <h3 className="text-2xl font-bold text-white font-mono">{selectedTrack.title}</h3>
                 <span className="text-xs font-mono text-[#00f0ff]">{selectedTrack.prizes}</span>

@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Terminal, Gamepad2, ShieldCheck, RefreshCw, Trophy, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Terminal, Gamepad2, ShieldCheck, RefreshCw, Trophy } from 'lucide-react';
 import { soundFx } from '@/lib/audio';
 
 export default function ArcadeEasterEgg() {
@@ -73,26 +72,26 @@ export default function ArcadeEasterEgg() {
       
       {/* Header */}
       <div className="text-center space-y-4 max-w-3xl mx-auto mb-12">
-        <span className="text-xs font-mono font-bold tracking-widest text-[#ffe600] uppercase px-3 py-1 rounded-full bg-[#ffe600]/10 border border-[#ffe600]/30 flex items-center justify-center gap-1.5 w-fit mx-auto">
+        <span className="text-xs font-mono font-bold tracking-widest text-[#00f0ff] uppercase px-3 py-1 rounded-full bg-[#00f0ff]/10 border border-[#00f0ff]/30 flex items-center justify-center gap-1.5 w-fit mx-auto">
           <Gamepad2 className="w-4 h-4" />
           INTERACTIVE RETRO ARCADE
         </span>
         <h2 className="text-3xl sm:text-5xl font-black text-white font-mono">
-          CYBER_TERMINAL <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffe600] via-[#00f0ff] to-[#ff0055]">MINI-GAME</span>
+          CYBER_TERMINAL <span className="text-[#00f0ff]">MINI-GAME</span>
         </h2>
         <p className="text-slate-300 text-base sm:text-lg font-sans">
-          Test your hacker skills! Solve 3 mini terminal puzzles to earn the secret <span className="text-[#ffe600] font-mono">"1337 CYBER BADGE"</span>.
+          Test your hacker skills! Solve 3 mini terminal puzzles to earn the secret <span className="text-[#00f0ff] font-mono font-bold">"1337 CYBER BADGE"</span>.
         </p>
       </div>
 
       {/* Terminal Screen */}
-      <div className="max-w-2xl mx-auto cyber-glass rounded-2xl border border-[#00f0ff]/40 shadow-[0_0_30px_rgba(0,240,255,0.15)] overflow-hidden font-mono">
+      <div className="max-w-2xl mx-auto cyber-glass rounded-2xl border border-slate-800 shadow-lg overflow-hidden font-mono">
         
         {/* Terminal Header Bar */}
-        <div className="bg-[#07090e] px-4 py-3 border-b border-[#00f0ff]/30 flex items-center justify-between">
+        <div className="bg-[#07090e] px-4 py-3 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-[#ff0055]" />
-            <div className="w-3 h-3 rounded-full bg-[#ffe600]" />
+            <div className="w-3 h-3 rounded-full bg-slate-700" />
+            <div className="w-3 h-3 rounded-full bg-slate-700" />
             <div className="w-3 h-3 rounded-full bg-[#00ff66]" />
             <span className="text-xs text-slate-400 ml-2">cyber_terminal_os_v2.6.exe</span>
           </div>
@@ -117,7 +116,7 @@ export default function ArcadeEasterEgg() {
 
               <div className="space-y-3">
                 <h3 className="text-lg font-bold text-[#00f0ff] flex items-center gap-2">
-                  <Terminal className="w-5 h-5 text-[#ff0055]" />
+                  <Terminal className="w-5 h-5 text-[#00f0ff]" />
                   {currentPuzzle.title}
                 </h3>
                 <p className="text-slate-200 text-sm bg-slate-900/90 p-4 rounded-xl border border-slate-800">
@@ -152,7 +151,7 @@ export default function ArcadeEasterEgg() {
                   className={`p-3 rounded-lg text-xs font-mono font-bold flex items-center gap-2 ${
                     feedback.success
                       ? 'bg-[#00ff66]/10 text-[#00ff66] border border-[#00ff66]/40'
-                      : 'bg-[#ff0055]/10 text-[#ff0055] border border-[#ff0055]/40 animate-shake'
+                      : 'bg-red-950/40 text-red-400 border border-red-800'
                   }`}
                 >
                   <ShieldCheck className="w-4 h-4" />
@@ -163,11 +162,11 @@ export default function ArcadeEasterEgg() {
           ) : (
             /* Game Completed Celebration View */
             <div className="text-center py-6 space-y-4">
-              <div className="w-16 h-16 rounded-full bg-[#ffe600]/20 border-2 border-[#ffe600] flex items-center justify-center mx-auto shadow-[0_0_25px_#ffe600]">
-                <Trophy className="w-8 h-8 text-[#ffe600]" />
+              <div className="w-16 h-16 rounded-full bg-[#00f0ff]/10 border border-[#00f0ff] flex items-center justify-center mx-auto shadow-sm">
+                <Trophy className="w-8 h-8 text-[#00f0ff]" />
               </div>
 
-              <h3 className="text-2xl font-bold text-white font-mono text-glow-yellow">
+              <h3 className="text-2xl font-bold text-white font-mono">
                 🏆 1337 CYBER-HACKER BADGE UNLOCKED!
               </h3>
               <p className="text-slate-300 text-sm max-w-md mx-auto">
