@@ -11,7 +11,11 @@ interface Particle {
   color: string;
 }
 
-export default function BackgroundCanvas() {
+interface BackgroundCanvasProps {
+  theme?: 'dark' | 'light';
+}
+
+export default function BackgroundCanvas({ theme = 'dark' }: BackgroundCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -42,8 +46,10 @@ export default function BackgroundCanvas() {
 
     window.addEventListener('mousemove', handleMouseMove);
 
-    // Color palette
-    const colors = ['#00f0ff', '#ff0055', '#ffe600', '#00ff66'];
+    // Color palette based on theme
+    const colors = theme === 'dark' 
+      ? ['#00f0ff', '#ffffff', '#00ff66', '#00dbe9']
+      : ['#0077b6', '#0284c7', '#059669', '#3b82f6'];
 
     const particleCount = Math.min(Math.floor((width * height) / 18000), 75);
     const particles: Particle[] = [];
@@ -63,7 +69,7 @@ export default function BackgroundCanvas() {
       ctx.clearRect(0, 0, width, height);
 
       // Render grid lines
-      ctx.strokeStyle = 'rgba(0, 240, 255, 0.03)';
+      ctx.strokeStyle = theme === 'dark' ? 'rgba(0, 240, 255, 0.03)' : 'rgba(0, 119, 182, 0.06)';
       ctx.lineWidth = 1;
       const step = 60;
       for (let x = 0; x < width; x += step) {
@@ -100,7 +106,7 @@ export default function BackgroundCanvas() {
         }
 
         ctx.fillStyle = p.color;
-        ctx.shadowBlur = 8;
+        ctx.shadowBlur = theme === 'dark' ? 8 : 2;
         ctx.shadowColor = p.color;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
@@ -112,7 +118,10 @@ export default function BackgroundCanvas() {
           const p2 = particles[j];
           const dist2 = Math.hypot(p.x - p2.x, p.y - p2.y);
           if (dist2 < 110) {
-            ctx.strokeStyle = `rgba(0, 240, 255, ${0.15 * (1 - dist2 / 110)})`;
+            const opacity = 0.15 * (1 - dist2 / 110);
+            ctx.strokeStyle = theme === 'dark' 
+              ? `rgba(0, 240, 255, ${opacity})`
+              : `rgba(0, 119, 182, ${opacity * 1.2})`;
             ctx.lineWidth = 0.7;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -132,7 +141,7 @@ export default function BackgroundCanvas() {
       window.removeEventListener('mousemove', handleMouseMove);
       cancelAnimationFrame(animationFrameId);
     };
-  }, []);
+  }, [theme]);
 
   return (
     <canvas

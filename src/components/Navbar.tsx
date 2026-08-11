@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Volume2, VolumeX, Tv, MousePointer, Menu, X, Terminal, ArrowRight, Settings2 } from 'lucide-react';
+import { Volume2, VolumeX, Tv, MousePointer, Menu, X, Terminal, ArrowRight, Settings2, Sun, Moon } from 'lucide-react';
 import { soundFx } from '@/lib/audio';
 
 interface NavbarProps {
@@ -12,6 +12,8 @@ interface NavbarProps {
   onToggleScanlines: () => void;
   customCursorEnabled: boolean;
   onToggleCustomCursor: () => void;
+  theme: 'dark' | 'light';
+  onToggleTheme: () => void;
 }
 
 export default function Navbar({
@@ -22,6 +24,8 @@ export default function Navbar({
   onToggleScanlines,
   customCursorEnabled,
   onToggleCustomCursor,
+  theme,
+  onToggleTheme,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showSettingsPopover, setShowSettingsPopover] = useState(false);
@@ -38,7 +42,7 @@ export default function Navbar({
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-[#07090e]/90 border-b border-slate-800 font-mono">
+    <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-[#07090e]/90 border-b border-slate-800 font-mono transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         
         {/* Hacker Cockpit Brand Mark */}
@@ -77,9 +81,21 @@ export default function Navbar({
           ))}
         </nav>
 
-        {/* Toolbar Settings & Chamfered Primary CTA */}
-        <div className="hidden sm:flex items-center gap-3">
+        {/* Toolbar Settings & Theme Toggle */}
+        <div className="hidden sm:flex items-center gap-2.5">
           
+          {/* Quick Light/Dark Theme Switcher */}
+          <button
+            onClick={() => {
+              onToggleTheme();
+              soundFx.playClick();
+            }}
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            className="p-2 bg-slate-900 border border-slate-800 text-slate-300 hover:text-[#00f0ff] hover:border-[#00f0ff]/40 transition-all flex items-center gap-1 text-xs font-mono"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4 text-[#ffe600]" /> : <Moon className="w-4 h-4 text-[#0077b6]" />}
+          </button>
+
           {/* Integrated Settings Popover Menu */}
           <div className="relative">
             <button
@@ -94,9 +110,23 @@ export default function Navbar({
             </button>
 
             {showSettingsPopover && (
-              <div className="absolute right-0 mt-2 w-52 p-3 hud-panel border border-[#00f0ff]/30 shadow-2xl space-y-2 font-mono text-xs z-50">
+              <div className="absolute right-0 mt-2 w-56 p-3 hud-panel border border-[#00f0ff]/30 shadow-2xl space-y-2 font-mono text-xs z-50">
                 <div className="text-[10px] text-[#00f0ff] uppercase tracking-wider font-bold mb-1">// HUD CONTROLS</div>
                 
+                <button
+                  onClick={() => {
+                    onToggleTheme();
+                    soundFx.playClick();
+                  }}
+                  className="w-full flex items-center justify-between px-3 py-2 bg-slate-900 hover:bg-slate-800 text-slate-300 transition-colors border border-slate-800"
+                >
+                  <span className="flex items-center gap-2">
+                    {theme === 'dark' ? <Sun className="w-3.5 h-3.5 text-[#ffe600]" /> : <Moon className="w-3.5 h-3.5 text-[#0077b6]" />}
+                    Theme Mode
+                  </span>
+                  <span className="text-[#00f0ff] font-bold uppercase">{theme}</span>
+                </button>
+
                 <button
                   onClick={() => {
                     onToggleSound();
@@ -158,6 +188,15 @@ export default function Navbar({
 
         {/* Mobile Menu Trigger */}
         <div className="flex sm:hidden items-center gap-2">
+          <button
+            onClick={() => {
+              onToggleTheme();
+              soundFx.playClick();
+            }}
+            className="p-2 bg-slate-900 border border-slate-800 text-white"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4 text-[#ffe600]" /> : <Moon className="w-4 h-4 text-[#0077b6]" />}
+          </button>
           <button
             onClick={() => {
               setMobileMenuOpen(!mobileMenuOpen);

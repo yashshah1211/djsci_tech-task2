@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import BackgroundCanvas from '@/components/BackgroundCanvas';
 import CustomCursor from '@/components/CustomCursor';
 import ScanlineOverlay from '@/components/ScanlineOverlay';
@@ -25,10 +25,23 @@ export default function Home() {
   const [isMuted, setIsMuted] = useState<boolean>(false);
   const [scanlinesEnabled, setScanlinesEnabled] = useState<boolean>(true);
   const [customCursorEnabled, setCustomCursorEnabled] = useState<boolean>(true);
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+
+  useEffect(() => {
+    if (theme === 'light') {
+      document.body.classList.add('light-mode');
+    } else {
+      document.body.classList.remove('light-mode');
+    }
+  }, [theme]);
 
   const handleToggleSound = () => {
     const muted = soundFx.toggleMute();
     setIsMuted(muted);
+  };
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
   const handleOpenRegisterWithTrack = (trackId: string) => {
@@ -37,10 +50,10 @@ export default function Home() {
   };
 
   return (
-    <main className="relative min-h-screen bg-[#07090e] text-slate-100 overflow-x-hidden selection:bg-[#ff0055] selection:text-white">
+    <main className="relative min-h-screen bg-[#07090e] text-slate-100 overflow-x-hidden selection:bg-[#00f0ff] selection:text-[#07090e] transition-colors duration-300">
       
       {/* Background Interactive Matrix Particle Physics Canvas */}
-      <BackgroundCanvas />
+      <BackgroundCanvas theme={theme} />
 
       {/* Retro CRT Scanline Overlay */}
       <ScanlineOverlay enabled={scanlinesEnabled} />
@@ -60,6 +73,8 @@ export default function Home() {
         onToggleScanlines={() => setScanlinesEnabled(!scanlinesEnabled)}
         customCursorEnabled={customCursorEnabled}
         onToggleCustomCursor={() => setCustomCursorEnabled(!customCursorEnabled)}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
       />
 
       {/* Main Content Sections */}

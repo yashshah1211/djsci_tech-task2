@@ -4,18 +4,35 @@
   :root {
     --bg-dark: #07090e;
     --hud-surface: rgba(12, 14, 19, 0.92);
-    --border-cyan: rgba(0, 240, 255, 0.3);
+    --border-cyan: rgba(0, 240, 255, 0.25);
     --neon-cyan: #00f0ff;
     --matrix-green: #00ff41;
+    --text-primary: #ffffff;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --input-bg: #0f172a;
+  }
+
+  body.light-mode {
+    --bg-dark: #f8fafc;
+    --hud-surface: rgba(255, 255, 255, 0.96);
+    --border-cyan: rgba(0, 150, 214, 0.35);
+    --neon-cyan: #0077b6;
+    --matrix-green: #059669;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --input-bg: #f1f5f9;
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
   }
 
   body {
     background-color: var(--bg-dark);
-    color: #e2e2ea;
+    color: var(--text-primary);
     font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
-    selection-background-color: #00f0ff;
-    selection-color: #07090e;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   /* Technical Scrollbar */
@@ -23,14 +40,15 @@
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #07090e;
+    background: var(--bg-dark);
   }
   ::-webkit-scrollbar-thumb {
     background: #191c21;
-    border: 1px solid rgba(0, 240, 255, 0.4);
+    border: 1px solid var(--border-cyan);
   }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #00f0ff;
+  body.light-mode ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border: 1px solid #0077b6;
   }
 }
 
@@ -42,18 +60,57 @@
     linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
 }
 
+body.light-mode .cyber-grid {
+  background-image: 
+    linear-gradient(to right, rgba(0, 119, 182, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 119, 182, 0.06) 1px, transparent 1px);
+}
+
 /* Technical HUD Glass Panel (Zero Border Radius, High Contrast) */
 .hud-panel {
-  background: rgba(12, 14, 19, 0.92);
+  background: var(--hud-surface);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(0, 240, 255, 0.25);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+  border: 1px solid var(--border-cyan);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+body.light-mode .hud-panel {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(0, 119, 182, 0.3);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
 .hud-panel:hover {
-  border-color: rgba(0, 240, 255, 0.6);
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+  border-color: var(--neon-cyan);
+}
+
+/* Light mode text & background color overrides */
+body.light-mode .text-white {
+  color: #0f172a !important;
+}
+
+body.light-mode .text-slate-100,
+body.light-mode .text-slate-200,
+body.light-mode .text-slate-300 {
+  color: #334155 !important;
+}
+
+body.light-mode .text-slate-400,
+body.light-mode .text-slate-500 {
+  color: #64748b !important;
+}
+
+body.light-mode .bg-slate-900,
+body.light-mode .bg-slate-950 {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+body.light-mode .border-slate-800,
+body.light-mode .border-slate-700 {
+  border-color: #cbd5e1 !important;
 }
 
 /* CRT Scanline Overlay */
@@ -62,8 +119,8 @@
     to bottom,
     rgba(255,255,255,0),
     rgba(255,255,255,0) 50%,
-    rgba(0, 0, 0, 0.25) 50%,
-    rgba(0, 0, 0, 0.25)
+    rgba(0, 0, 0, 0.15) 50%,
+    rgba(0, 0, 0, 0.15)
   );
   background-size: 100% 4px;
   pointer-events: none;
@@ -81,10 +138,20 @@
   box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
 }
 
+body.light-mode .btn-cyber-primary {
+  background-color: #0077b6 !important;
+  color: #ffffff !important;
+  border-color: #0077b6 !important;
+  box-shadow: 0 0 12px rgba(0, 119, 182, 0.3);
+}
+
 .btn-cyber-primary:hover {
   background-color: #33f3ff;
   transform: translateY(-1px);
-  box-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
+}
+
+body.light-mode .btn-cyber-primary:hover {
+  background-color: #0284c7 !important;
 }
 
 .btn-cyber-outline {
@@ -97,10 +164,15 @@
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+body.light-mode .btn-cyber-outline {
+  background: rgba(0, 119, 182, 0.08) !important;
+  color: #0077b6 !important;
+  border-color: #0077b6 !important;
+}
+
 .btn-cyber-outline:hover {
   background: rgba(0, 240, 255, 0.15);
   border-color: #00f0ff;
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
 }
 
 /* Schematic Dashed Separator */
