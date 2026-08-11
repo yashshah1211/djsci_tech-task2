@@ -4,6 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import { SPONSORS } from '@/lib/data';
+import { SponsorLogo } from './SponsorLogos';
 import { soundFx } from '@/lib/audio';
 
 export default function SponsorsSection() {
@@ -53,12 +54,12 @@ export default function SponsorsSection() {
                     whileHover={{ scale: 1.05 }}
                     onMouseEnter={() => soundFx.playHover()}
                     onClick={() => soundFx.playClick()}
-                    className="cyber-glass px-6 py-5 rounded-xl border border-slate-800 hover:border-[#00f0ff]/50 flex items-center justify-center text-center font-mono font-bold text-lg text-slate-200 hover:text-[#00f0ff] transition-all group shadow-md min-w-[170px] sm:min-w-[200px]"
+                    className="cyber-glass px-7 py-5 rounded-xl border border-slate-800 hover:border-[#00f0ff]/50 flex items-center justify-center text-center transition-all group shadow-md min-w-[180px] sm:min-w-[210px]"
                   >
-                    <span className="group-hover:scale-110 transition-transform flex items-center gap-1.5">
-                      {sponsor.logo}
-                      <ExternalLink className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#00f0ff]" />
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <SponsorLogo id={sponsor.id} name={sponsor.name} />
+                      <ExternalLink className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#00f0ff] ml-1" />
+                    </div>
                   </motion.a>
                 ))}
               </div>
